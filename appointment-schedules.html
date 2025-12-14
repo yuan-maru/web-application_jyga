@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Schedules - VitalSys Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div style="width: 100%; padding-left: 1.5rem;">
+                <a href="#" id="admin-logout-link" class="admin-sidebar-link" style="margin-bottom: 1rem; display: inline-block;"><img src="img/logout.png" alt="Home" style="width: 30px; height: 30px;"></a>
+            </div>
+            <div class="admin-logo">
+                <img src="img/logo.png" alt="VitalSys Logo" style="width: 60px; margin-bottom: 0.5rem;">
+                <div class="admin-logo-text">VitalSys</div>
+                <div class="admin-logo-subtitle">ADMIN</div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin.html" data-content="dashboard">Dashboard</a>
+                <a href="patients-record.html" data-content="patient-profiles">Patient Records</a>
+                <a href="doctors.html" data-content="manage-users">Doctors Management</a>
+                <a href="staffs.html" data-content="patient-requests">Staff Management</a>
+                <a href="#" class="active" data-content="appointment-schedules">Appointment Schedules</a>
+            </nav>
+        </aside>
+        <div class="admin-content-panel" id="admin-content-panel">
+            <div class="admin-section-header">
+                <div>
+                    <h2>Appointment Schedules</h2>
+                    <p>View and manage patient appointment schedules.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="add-user-btn" id="add-appointment-btn" onclick="openAppointmentModal('new')">
+                        <img src="img/schedule.png" alt="Schedule Icon">
+                        New Appointment
+                    </button>
+                </div>
+            </div>
+            <div id="appointment-schedules" class="admin-section">
+                <div class="patient-table-wrapper">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Appointment ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Date of Birth</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Contact Number</th>
+                                <th>Preferred Appointment Date</th>
+                                <th>Preferred Appointment Time</th>
+                                <th>Attending Physician</th>
+                                <th>Reason for Visit</th>
+                                <th>Additional Request</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="undo-changes-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">
+            <button id="undo-changes-btn" class="undo-delete-btn" style="display: none;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="appointmentModal" class="appointment-modal">
+        <div class="appointment-modal-content">
+            <div class="appointment-modal-header">
+                <h2>
+                    <img src="img/sched.png" alt="Appointment Icon">
+                    <span id="appointment-modal-title">New Appointment</span>
+                </h2>
+                <button class="appointment-modal-close" onclick="closeAppointmentModal()">&times;</button>
+            </div>
+            <form id="appointmentDetailsForm">
+                <div class="appointment-form-section">
+                    <h3>PERSONAL INFORMATION</h3>
+                    <div class="appointment-form-row">
+                        <div class="appointment-form-group">
+                            <label for="appt-first-name">First Name</label>
+                            <input type="text" id="appt-first-name" name="first-name" placeholder="First Name" required>
+                        </div>
+                        <div class="appointment-form-group">
+                            <label for="appt-last-name">Last Name</label>
+                            <input type="text" id="appt-last-name" name="last-name" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="appointment-form-row">
+                        <div class="appointment-form-group">
+                            <label for="appt-date-of-birth">Date of Birth</label>
+                            <input type="date" id="appt-date-of-birth" name="date-of-birth" required>
+                        </div>
+                        <div class="appointment-form-group">
+                            <label for="appt-age">Age</label>
+                            <input type="number" id="appt-age" name="age" readonly>
+                        </div>
+                    </div>
+                    <div class="appointment-form-row">
+                        <div class="appointment-form-group">
+                            <label for="appt-gender">Gender</label>
+                            <select id="appt-gender" name="gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="appointment-form-group">
+                            <label for="appt-contact-number">Contact Number</label>
+                            <input type="tel" id="appt-contact-number" name="contact-number" placeholder="+63" inputmode="numeric" pattern="[0-9+\s-()]*" oninput="this.value = this.value.replace(/[^0-9+\s-()]/g, '')" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="appointment-form-section">
+                    <h3>APPOINTMENT DETAILS</h3>
+                    <div class="appointment-form-row">
+                        <div class="appointment-form-group">
+                            <label for="appt-preferred-date">Preferred Appointment Date</label>
+                            <input type="date" id="appt-preferred-date" name="preferred-date" required>
+                        </div>
+                        <div class="appointment-form-group">
+                            <label for="appt-preferred-time">Preferred Appointment Time</label>
+                            <select id="appt-preferred-time" name="preferred-time" required>
+                                <option value="" disabled selected>Select time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="09:30">9:30 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="10:30">10:30 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="11:30">11:30 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="14:30">2:30 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="15:30">3:30 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="16:30">4:30 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="appointment-form-group">
+    <label for="appt-attending-physician">Attending Physician</label>
+    <select id="appt-attending-physician" name="attending-physician" required>
+        <option value="" disabled selected>Select Physician</option>
+    </select>
+</div>
+                    <div class="appointment-form-group">
+                        <label for="appt-reason-for-visit">Reason for Visit</label>
+                        <select id="appt-reason-for-visit" name="reason-for-visit" required>
+                            <option value="" disabled selected>Select reason</option>
+                            <option>Check up</option>
+                            <option>Follow up visit</option>
+                            <option>Vaccination</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="appointment-form-group">
+                        <label for="appt-additional-request">Additional Request</label>
+                        <textarea id="appt-additional-request" name="additional-request" placeholder="Enter additional request (optional)"></textarea>
+                    </div>
+                </div>
+                <div class="appointment-modal-actions">
+                    <button type="button" class="appointment-modal-btn appointment-modal-btn-cancel" onclick="closeAppointmentModal()">Cancel</button>
+                    <button type="submit" class="appointment-modal-btn appointment-modal-btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+        // Appointment data storage
+        let appointmentDataStore = {};
+        let availableDoctors = []; // <-- NEW: Global array to store fetched doctors
+        const API_BASE = 'http://localhost:3000/api/appointments'; 
+        const DOCTOR_API_BASE = 'http://localhost:3000/api/doctors'; // <-- NEW: Doctor API Base
+        
+        // Helper: Generates a mock ID based on the MongoDB ID and registration date
+        function generateMockApptId(mongoId, registrationDate) {
+            if (!mongoId) return 'N/A';
+            const date = registrationDate ? new Date(registrationDate) : new Date();
+            const year = date.getFullYear().toString().slice(-2);
+            // Use the last 5 characters of the MongoDB ID
+            const shortId = mongoId.slice(-5).toUpperCase();
+            return `APT${year}-${shortId}`;
+        }
+        
+        // Helper: Splits full name into first and last name (simple logic)
+        function splitName(fullName) {
+            if (!fullName) return { firstName: '', lastName: '' };
+            const parts = fullName.trim().split(/\s+/);
+            if (parts.length === 1) return { firstName: parts[0], lastName: '' };
+            const firstName = parts[0];
+            const lastName = parts.slice(1).join(' ');
+            return { firstName, lastName };
+        }
+
+        // Function to update select colors based on selected value
+        function updateSelectColors() {
+            const selects = document.querySelectorAll('#appointmentDetailsForm select, .patient-table select');
+            selects.forEach(select => {
+                if (select.value === '' || select.selectedIndex === 0 || select.value.startsWith('Select')) {
+                    select.style.color = '#999';
+                } else {
+                    select.style.color = '#292929';
+                }
+            });
+        }
+
+        // Calculate age from date of birth string (YYYY-MM-DD)
+        function calculateAppointmentAge(dateOfBirthString) {
+            if (!dateOfBirthString) return '';
+            const birthDate = new Date(dateOfBirthString);
+            if (isNaN(birthDate.getTime())) return '';
+            
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age >= 0 ? age : '';
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            // Handle date objects from the server
+            const date = new Date(dateString.includes('T') ? dateString.split('T')[0] : dateString); 
+            if (isNaN(date.getTime())) return dateString;
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Format time for display
+        function formatTime(timeString) {
+            if (!timeString) return '';
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            if (isNaN(hour) || isNaN(parseInt(minutes))) return timeString;
+            
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour % 12 || 12;
+            return `${displayHour}:${minutes} ${ampm}`;
+        }
+        
+        // --- CORE DATA FETCHING & RENDERING ---
+        
+        /**
+         * Fetches the list of doctors from the server and stores them globally.
+         * Populates the Attending Physician dropdown in the modal.
+         */
+        async function fetchDoctors() {
+            try {
+                const response = await fetch(DOCTOR_API_BASE);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                availableDoctors = data; // Store the full doctor objects
+                populateDoctorDropdown();
+            } catch (error) {
+                console.error("Error fetching doctors:", error);
+                const dropdown = document.getElementById('appt-attending-physician');
+                dropdown.innerHTML = '<option value="" disabled selected>Error loading physicians</option>';
+            }
+        }
+        
+        /**
+         * Populates the doctor dropdown in the modal.
+         * @param {string} [selectedPhysician=null] - The full name of the doctor to pre-select.
+         */
+        function populateDoctorDropdown(selectedPhysician = null) {
+            const dropdown = document.getElementById('appt-attending-physician');
+            // Remove hardcoded content/old options
+            dropdown.innerHTML = '<option value="" disabled selected>Select Physician</option>'; 
+            
+            availableDoctors.forEach(doctor => {
+                const option = document.createElement('option');
+                option.value = doctor.fullName;
+                option.textContent = doctor.fullName;
+                if (selectedPhysician && doctor.fullName === selectedPhysician) {
+                    option.selected = true;
+                }
+                dropdown.appendChild(option);
+            });
+            updateSelectColors();
+        }
+
+
+        async function fetchAppointments() {
+            try {
+                // Ensure doctor list is available before fetching appointments for completeness
+                if (availableDoctors.length === 0) {
+                     await fetchDoctors();
+                }
+
+                const response = await fetch(`${API_BASE}/all`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                // Store fetched data globally for easy access during editing
+                appointmentDataStore = data.reduce((acc, appt) => {
+                    acc[appt._id] = appt;
+                    return acc;
+                }, {});
+
+                renderAppointments(data);
+            } catch (error) {
+                console.error("Error fetching appointments:", error);
+                document.getElementById('appointments-table-body').innerHTML = `<tr><td colspan="14" style="text-align: center; color: red;">Failed to load appointments. Please check server connection.</td></tr>`;
+            }
+        }
+
+        function renderAppointments(appointments) {
+            const tbody = document.getElementById('appointments-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = ''; // Clear existing rows
+
+            appointments.forEach(appt => {
+                const { firstName, lastName } = splitName(appt.fullName);
+                const age = calculateAppointmentAge(appt.dateOfBirth);
+                const mockApptId = generateMockApptId(appt._id, appt.registrationDate);
+                
+                const row = document.createElement('tr');
+                row.setAttribute('data-appointment-id', appt._id);
+                row.setAttribute('data-mock-id', mockApptId);
+                
+                row.innerHTML = `
+                    <td>${mockApptId}</td>
+                    <td>${firstName}</td>
+                    <td>${lastName}</td>
+                    <td>${formatDate(appt.dateOfBirth)}</td>
+                    <td>${age}</td>
+                    <td>${appt.gender || 'N/A'}</td>
+                    <td>${appt.phone || 'N/A'}</td>
+                    <td>${formatDate(appt.preferredDate)}</td>
+                    <td>${formatTime(appt.preferredTime)}</td>
+                    <td>${appt.physician}</td>
+                    <td>${appt.reason}</td>
+                    <td>${appt.additionalRequest || ''}</td>
+                    <td>
+                        <select class="status-dropdown" onchange="updateAppointmentStatus('${appt._id}', this.value)" ${appt.status !== 'scheduled' ? 'disabled' : ''}>
+                            <option value="scheduled" ${appt.status === 'scheduled' ? 'selected' : ''}>Upcoming</option>
+                            <option value="completed" ${appt.status === 'completed' ? 'selected' : ''}>Completed</option>
+                            <option value="cancelled" ${appt.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                            <option value="no-show" ${appt.status === 'no-show' ? 'selected' : ''}>No Show</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="action-btn action-edit" title="Edit" aria-label="Edit" onclick="editAppointmentInline(this)"><img src="img/edit.png" alt="Edit"></button>
+                        <button class="action-btn action-delete" title="Delete" aria-label="Delete" onclick="deleteAppointment('${appt._id}', this)"><img src="img/delete.png" alt="Delete"></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            updateSelectColors(); // Apply colors after rendering
+        }
+
+        // --- Status Update Handler ---
+        async function updateAppointmentStatus(id, newStatus) {
+            // Map FE status to DB status: 'no-show' status on the FE will be mapped to 'Cancelled' on the DB by server logic
+            if (!confirm(`Are you sure you want to mark this appointment as ${newStatus}?`)) {
+                fetchAppointments(); // Re-fetch to reset the dropdown if confirmed
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/${id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (!response.ok) {
+                    const errorDetails = await response.json();
+                    throw new Error(errorDetails.message || 'Failed to update status on server.');
+                }
+                
+                console.log(`Status for ${id} updated to ${newStatus}`);
+                fetchAppointments(); // Re-fetch to refresh data and disable dropdown if status is completed/cancelled
+            } catch (error) {
+                console.error("Error updating status:", error);
+                alert(`Failed to update status: ${error.message}`);
+                fetchAppointments(); // Re-fetch to revert the dropdown change on error
+            }
+        }
+
+        // --- Delete Handler ---
+        async function deleteAppointment(id, button) {
+            if (!confirm('Are you sure you want to delete this appointment record?')) return;
+
+            const row = button.closest('tr');
+            row.style.backgroundColor = '#ffdddd'; // Highlight for deletion feedback
+            
+            try {
+                const response = await fetch(`${API_BASE}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.status === 204) {
+                    alert('Appointment deleted successfully!');
+                    row.remove(); // Remove row immediately after success
+                } else {
+                    const errorDetails = await response.json();
+                    throw new Error(errorDetails.message || `Failed to delete (HTTP status: ${response.status})`);
+                }
+            } catch (error) {
+                console.error("Error deleting appointment:", error);
+                alert(`Failed to delete appointment: ${error.message}`);
+                row.style.backgroundColor = ''; // Revert highlight on error
+                // If error, refresh the table to ensure consistency
+                fetchAppointments();
+            }
+        }
+
+        // --- Inline Edit Logic (Completed) ---
+        let lastModifiedRow = null;
+        let lastModifiedContent = null;
+        
+        function editAppointmentInline(button) {
+            const row = button.closest('tr');
+            const cells = row.cells;
+            
+            if (lastModifiedRow && lastModifiedRow !== row) {
+                // Prevent editing multiple rows
+                alert('Please save or cancel changes in the current row before editing another.');
+                return;
+            }
+            
+            // Check if appointment is completed or cancelled - prevent editing
+            const statusDropdown = cells[12].querySelector('.status-dropdown');
+            if (statusDropdown) {
+                const status = statusDropdown.value;
+                if (status === 'completed' || status === 'cancelled') {
+                    alert(`Cannot edit appointment that is already ${status}.`);
+                    return;
+                }
+            }
+            
+            // Store original content for undo/save logic
+            window.lastModifiedRow = row;
+            window.lastModifiedContent = row.innerHTML;
+            
+            // Show cancel button
+            const undoChangesBtn = document.getElementById('undo-changes-btn');
+            if (undoChangesBtn) {
+                undoChangesBtn.style.display = 'inline-block';
+                undoChangesBtn.textContent = 'Cancel Edit';
+                undoChangesBtn.onclick = cancelInlineEdit;
+            }
+            
+            // Get original data from the row attributes/content
+            const id = row.getAttribute('data-appointment-id');
+            const mockApptId = row.getAttribute('data-mock-id');
+            const originalData = appointmentDataStore[id]; // Use globally stored data
+
+            // Re-map the data for input fields
+            const { firstName, lastName } = splitName(originalData.fullName);
+            const dateOfBirth = originalData.dateOfBirth;
+            const age = calculateAppointmentAge(dateOfBirth);
+            const gender = originalData.gender;
+            const contactNumber = originalData.phone;
+            const preferredDate = originalData.preferredDate;
+            const preferredTime = originalData.preferredTime;
+            const attendingPhysician = originalData.physician;
+            const reasonForVisit = originalData.reason;
+            const additionalRequest = originalData.additionalRequest;
+            const currentStatus = originalData.status;
+
+            // Create editable inputs
+            cells[0].innerHTML = mockApptId; 
+            cells[1].innerHTML = `<input type="text" class="edit-input" data-field="firstName" value="${firstName}" required>`;
+            cells[2].innerHTML = `<input type="text" class="edit-input" data-field="lastName" value="${lastName}" required>`;
+            
+            cells[3].innerHTML = `<input type="date" class="edit-input dob-input" data-field="dateOfBirth" value="${dateOfBirth}" required>`;
+            cells[4].innerHTML = `<input type="number" class="edit-input age-input" data-field="age" value="${age}" readonly>`;
+            
+            cells[5].innerHTML = `
+                <select class="gender-select edit-input" data-field="gender" required>
+                    <option value="" disabled>Select gender</option>
+                    <option value="Male" ${gender === 'Male' ? 'selected' : ''}>Male</option>
+                    <option value="Female" ${gender === 'Female' ? 'selected' : ''}>Female</option>
+                    <option value="Other" ${gender === 'Other' ? 'selected' : ''}>Other</option>
+                    <option value="Prefer not to say" ${gender === 'Prefer not to say' ? 'selected' : ''}>Prefer not to say</option>
+                </select>
+            `;
+            cells[6].innerHTML = `<input type="tel" class="edit-input" data-field="contactNumber" value="${contactNumber || ''}" inputmode="numeric" pattern="[0-9+\s-()]*" oninput="this.value = this.value.replace(/[^0-9+\s-()]/g, '')" required>`;
+            cells[7].innerHTML = `<input type="date" class="edit-input" data-field="preferredDate" value="${preferredDate}" required>`;
+            cells[8].innerHTML = `
+                <select class="edit-input" data-field="preferredTime" required>
+                    <option value="" disabled>Select time</option>
+                    <option value="09:00" ${preferredTime === '09:00' ? 'selected' : ''}>9:00 AM</option>
+                    <option value="09:30" ${preferredTime === '09:30' ? 'selected' : ''}>9:30 AM</option>
+                    <option value="10:00" ${preferredTime === '10:00' ? 'selected' : ''}>10:00 AM</option>
+                    <option value="10:30" ${preferredTime === '10:30' ? 'selected' : ''}>10:30 AM</option>
+                    <option value="11:00" ${preferredTime === '11:00' ? 'selected' : ''}>11:00 AM</option>
+                    <option value="11:30" ${preferredTime === '11:30' ? 'selected' : ''}>11:30 AM</option>
+                    <option value="14:00" ${preferredTime === '14:00' ? 'selected' : ''}>2:00 PM</option>
+                    <option value="14:30" ${preferredTime === '14:30' ? 'selected' : ''}>2:30 PM</option>
+                    <option value="15:00" ${preferredTime === '15:00' ? 'selected' : ''}>3:00 PM</option>
+                    <option value="15:30" ${preferredTime === '15:30' ? 'selected' : ''}>3:30 PM</option>
+                    <option value="16:00" ${preferredTime === '16:00' ? 'selected' : ''}>4:00 PM</option>
+                    <option value="16:30" ${preferredTime === '16:30' ? 'selected' : ''}>4:30 PM</option>
+                    <option value="17:00" ${preferredTime === '17:00' ? 'selected' : ''}>5:00 PM</option>
+                </select>
+            `;
+            
+            // --- UPDATED: Use dynamic doctor list here ---
+            const doctorOptionsHtml = availableDoctors.map(doctor => `
+                <option value="${doctor.fullName}" ${attendingPhysician === doctor.fullName ? 'selected' : ''}>${doctor.fullName}</option>
+            `).join('');
+
+            cells[9].innerHTML = `
+                <select class="edit-input" data-field="physician" required>
+                    <option value="" disabled>Select Physician</option>
+                    ${doctorOptionsHtml}
+                </select>
+            `;
+            // --- END UPDATED ---
+
+            cells[10].innerHTML = `
+                <select class="edit-input" data-field="reasonForVisit" required>
+                    <option value="" disabled>Select reason</option>
+                    <option value="Check up" ${reasonForVisit === 'Check up' ? 'selected' : ''}>Check up</option>
+                    <option value="Follow up visit" ${reasonForVisit === 'Follow up visit' ? 'selected' : ''}>Follow up visit</option>
+                    <option value="Vaccination" ${reasonForVisit === 'Vaccination' ? 'selected' : ''}>Vaccination</option>
+                    <option value="Others" ${reasonForVisit === 'Others' ? 'selected' : ''}>Others</option>
+                </select>
+            `;
+            cells[11].innerHTML = `<input type="text" class="edit-input" data-field="additionalRequest" value="${additionalRequest || ''}">`;
+            cells[12].innerHTML = `
+                <select class="status-dropdown edit-input" data-field="status" required>
+                    <option value="scheduled" ${currentStatus === 'scheduled' ? 'selected' : ''}>Upcoming</option>
+                    <option value="completed" ${currentStatus === 'completed' ? 'selected' : ''}>Completed</option>
+                    <option value="cancelled" ${currentStatus === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                    <option value="no-show" ${currentStatus === 'no-show' ? 'selected' : ''}>No Show</option>
+                </select>
+            `;
+            cells[13].innerHTML = `
+                <button class="action-btn action-save" title="Save" aria-label="Save">Save</button>
+            `;
+            
+            // Add event listener for date of birth to auto-calculate age
+            const dobInput = cells[3].querySelector('.dob-input');
+            const ageInput = cells[4].querySelector('.age-input');
+            if (dobInput && ageInput) {
+                dobInput.addEventListener('change', function() {
+                    ageInput.value = calculateAppointmentAge(this.value);
+                });
+            }
+            
+            // Add event listener for save
+            const saveBtn = cells[13].querySelector('.action-save');
+            saveBtn.addEventListener('click', () => saveInlineEdit(row));
+            
+            updateSelectColors();
+        }
+
+        function cancelInlineEdit() {
+            if (window.lastModifiedRow) {
+                window.lastModifiedRow.innerHTML = window.lastModifiedContent;
+                window.lastModifiedRow = null;
+                window.lastModifiedContent = null;
+            }
+            const undoChangesBtn = document.getElementById('undo-changes-btn');
+            if (undoChangesBtn) undoChangesBtn.style.display = 'none';
+            fetchAppointments(); // Refresh table to ensure latest non-editing state
+        }
+        
+        async function saveInlineEdit(row) {
+            const id = row.getAttribute('data-appointment-id');
+            const inputs = row.querySelectorAll('.edit-input');
+            let isValid = true;
+            let updatedData = {};
+            
+            inputs.forEach(input => {
+                if (input.hasAttribute('required') && !input.value.trim()) {
+                    alert(`Field ${input.dataset.field} is required.`);
+                    isValid = false;
+                    input.focus();
+                    return;
+                }
+                updatedData[input.dataset.field] = input.value.trim();
+            });
+
+            if (!isValid) return;
+
+            // Ensure age is calculated before saving (though it's readonly)
+            const age = calculateAppointmentAge(updatedData.dateOfBirth);
+            if (age < 0) {
+                 alert('Date of Birth cannot be in the future.');
+                 return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        // Data sent to server for update
+                        firstName: updatedData.firstName,
+                        lastName: updatedData.lastName,
+                        dateOfBirth: updatedData.dateOfBirth,
+                        gender: updatedData.gender,
+                        contactNumber: updatedData.contactNumber,
+                        preferredDate: updatedData.preferredDate,
+                        preferredTime: updatedData.preferredTime,
+                        physician: updatedData.physician,
+                        reasonForVisit: updatedData.reasonForVisit,
+                        additionalRequest: updatedData.additionalRequest,
+                        status: updatedData.status,
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorDetails = await response.json();
+                    throw new Error(errorDetails.message || 'Failed to save update.');
+                }
+                
+                // Clear state and refresh table
+                window.lastModifiedRow = null;
+                window.lastModifiedContent = null;
+                const undoChangesBtn = document.getElementById('undo-changes-btn');
+                if (undoChangesBtn) undoChangesBtn.style.display = 'none';
+                
+                alert('Appointment updated successfully!');
+                fetchAppointments();
+
+            } catch (error) {
+                console.error("Error saving inline edit:", error);
+                alert(`Error saving changes: ${error.message}`);
+            }
+        }
+
+        // --- Modal Functions (New Appointment) ---
+
+        // Open appointment modal - only for adding new appointments
+        let isNewAppointment = false;
+        function openAppointmentModal(mode) {
+            const modal = document.getElementById('appointmentModal');
+            if (modal) {
+                isNewAppointment = (mode === 'new');
+                
+                // Clear form for new appointment
+                document.getElementById('appointmentDetailsForm').reset();
+                document.getElementById('appt-age').value = '';
+                document.getElementById('appointment-modal-title').textContent = 'New Appointment';
+                
+                populateDoctorDropdown(); // <-- Populate doctor dropdown dynamically
+                
+                // Update select colors
+                setTimeout(updateSelectColors, 100);
+                modal.classList.add('active');
+            }
+        }
+
+        // Close appointment modal
+        function closeAppointmentModal() {
+            const modal = document.getElementById('appointmentModal');
+            modal.classList.remove('active');
+        }
+        
+        // Modal Save Logic
+        document.getElementById('appointmentDetailsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const data = {
+                firstName: form.elements['first-name'].value.trim(),
+                lastName: form.elements['last-name'].value.trim(),
+                dateOfBirth: form.elements['date-of-birth'].value,
+                gender: form.elements.gender.value,
+                contactNumber: form.elements['contact-number'].value.trim(),
+                preferredDate: form.elements['preferred-date'].value,
+                preferredTime: form.elements['preferred-time'].value,
+                physician: form.elements['attending-physician'].value,
+                reasonForVisit: form.elements['reason-for-visit'].value,
+                additionalRequest: form.elements['additional-request'].value.trim(),
+                status: 'scheduled' // Default status for new appointments
+            };
+
+            const age = calculateAppointmentAge(data.dateOfBirth);
+            if (age < 0) {
+                 alert('Date of Birth cannot be in the future.');
+                 return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const errorDetails = await response.json();
+                    throw new Error(errorDetails.message || 'Failed to create appointment.');
+                }
+
+                alert('New appointment successfully created!');
+                closeAppointmentModal();
+                fetchAppointments(); // Refresh the table
+            } catch (error) {
+                console.error('Error creating appointment:', error);
+                alert(`Error: ${error.message}`);
+            }
+        });
+
+        // --- Event Listeners and Initial Load ---
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial load of data
+            fetchDoctors(); // <-- Load doctors list first
+            fetchAppointments(); // Load appointments (which might rely on doctor list)
+
+            // Calculate age listener for Modal
+            const dobInputModal = document.getElementById('appt-date-of-birth');
+            if (dobInputModal) {
+                dobInputModal.addEventListener('change', function() {
+                    document.getElementById('appt-age').value = calculateAppointmentAge(this.value);
+                });
+            }
+            
+            // Set up listener for closing modal outside click
+            document.getElementById('appointmentModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeAppointmentModal();
+                }
+            });
+
+            // Set up change listeners for dynamic select coloring in the modal
+            const selects = document.querySelectorAll('#appointmentDetailsForm select');
+            selects.forEach(select => {
+                select.addEventListener('change', updateSelectColors);
+            });
+            // Initial update for default values
+            updateSelectColors();
+        });
+    </script>
+</body>
+</html>

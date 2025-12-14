@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management - VitalSys Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div style="width: 100%; padding-left: 1.5rem;">
+                <a href="#" id="admin-logout-link" class="admin-sidebar-link" style="margin-bottom: 1rem; display: inline-block;"><img src="img/logout.png" alt="Home" style="width: 30px; height: 30px;"></a>
+            </div>
+            <div class="admin-logo">
+                <img src="img/logo.png" alt="VitalSys Logo" style="width: 60px; margin-bottom: 0.5rem;">
+                <div class="admin-logo-text">VitalSys</div>
+                <div class="admin-logo-subtitle">ADMIN</div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin.html" data-content="dashboard">Dashboard</a>
+                <a href="patients-record.html" data-content="patient-profiles">Patient Records</a>
+                <a href="doctors.html" data-content="manage-users">Doctors Management</a>
+                <a href="#" class="active" data-content="patient-requests">Staff Management</a>
+                <a href="appointment-schedules.html" data-content="appointment-schedules">Appointment Schedules</a>
+            </nav>
+        </aside>
+        <div class="admin-content-panel" id="admin-content-panel">
+            <div class="admin-section-header">
+                <div>
+                    <h2>Staffs Management</h2>
+                    <p>View and manage staff information.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="add-user-btn" id="add-staff-btn">
+                        <img src="img/doctor-staff.png" alt="Staff Icon">
+                        Add New Staff
+                    </button>
+                </div>
+            </div>
+            <div id="manage-staffs" class="admin-section">
+                <div class="patient-table-wrapper">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>Full Name</th>
+                                <th>Position</th>
+                                <th>Contact Number</th>
+                                <th>Work Schedule</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffs-table-body">
+                            <tr>
+                                <td>S001</td>
+                                <td>Anna Reyes</td>
+                                <td>Nurse</td>
+                                <td>+63 912 345 6789</td>
+                                <td>MWF <br>9:00AM-5:00PM</td>
+                                <td>Emergency</td>
+                                <td>
+                                    <button class="action-btn action-edit" title="Edit" aria-label="Edit"><img src="img/edit.png" alt="Edit"></button>
+                                    <button class="action-btn action-delete" title="Delete" aria-label="Delete"><img src="img/delete.png" alt="Delete"></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>S002</td>
+                                <td>Michael Tan</td>
+                                <td>Receptionist</td>
+                                <td>+63 923 456 7890</td>
+                                <td>TThS <br>9:00AM-5:00PM</td>
+                                <td>Administration</td>
+                                <td>
+                                    <button class="action-btn action-edit" title="Edit" aria-label="Edit"><img src="img/edit.png" alt="Edit"></button>
+                                    <button class="action-btn action-delete" title="Delete" aria-label="Delete"><img src="img/delete.png" alt="Delete"></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="undo-changes-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">
+            <button id="undo-changes-btn" class="undo-delete-btn" style="display: none;">Cancel</button>
+        </div>
+        <div id="undo-delete-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">
+            <button id="undo-delete-btn-staffs" class="undo-delete-btn" style="display: none;">Undo Delete</button>
+        </div>
+    </div>
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="staffs.js"></script>
+</body>
+</html> 

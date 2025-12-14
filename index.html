@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalSys | Patient Information System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" style="text-decoration: none;">
+                <div class="logo-container">
+                    <img src="img/logo.png" alt="VitalSys Logo" class="logo-img">
+                    <div class="logo-text">VitalSys</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="booking.html">Find Care</a></li>
+                <li id="nav-login-item" style="display: list-item;">
+                    <a href="#" id="login-icon-link" title="Login">
+                        <img src="img/person.png" alt="Login" class="nav-person-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                    </a>
+                </li>
+                <li id="nav-profile-item" style="display: none;">
+                    <a href="my-profile.html" title="My Profile">My Profile</a>
+                </li>
+                <li id="logout-link-item" style="display: none;">
+                    <a href="#" id="logout-link" title="Logout">
+                        <img src="img/logout.png" alt="Logout" class="nav-logout-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                <span class="highlight hero-title">VitalSys Care</span>
+                <span class="hero-tagline">
+                    Where Your Health Truly Matters
+                </span>
+            </h1>
+            <div class="hero-text">
+                <p>Experience fast, simple, and secure appointment scheduling at your fingertips.<br>VitalSys Clinic brings patient care closer with an organized and user-friendly system.</p>
+            </div>
+            <a class="book-btn" href="booking.html">Book an Appointment</a>
+        </div>
+    </section>
+
+    <section class="vision-mission" style="margin-top: 2rem;">
+        <div class="vm-content">
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <div class="vm-header">
+                        <img src="img/vision.png" alt="Vision" class="vm-image">
+                        <h3>Vision</h3>
+                    </div>
+                    <p>VitalSys envisions a future where healthcare is accessible, organized, and stress-free for every patient. We aim to empower both patients and medical staff with an intuitive digital platform. Our goal is to make every interaction with healthcare seamless and efficient.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-header">
+                        <img src="img/mission.png" alt="Mission" class="vm-image">
+                        <h3>Mission</h3>
+                    </div>
+                    <p>VitalSys provides an easy-to-use system for scheduling and managing patient appointments. We ensure accurate, secure, and up-to-date patient records to support quality healthcare. We strive to improve communication and efficiency between patients and healthcare providers for a better overall experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="patients-showcase" style="margin-top: 1rem; margin-bottom:2rem;">
+        <div class="patients-content">
+            <h2>Your Health, Our Priority</h2>
+            <p class="patients-description">Smart care made simple for you and your clinic. Book appointments with ease and get the care you need through a system designed with patients in mind. Enjoy a smoother, faster, and more stress-free healthcare experience every time you visit.</p>
+
+            <div class="patients-grid">
+                <div class="patient-card">
+                    <img src="img/patient1.png" alt="Patient Module 1" class="patient-image">
+                </div>
+                <div class="patient-card">
+                    <img src="img/patient2.png" alt="Patient Module 2" class="patient-image">
+                </div>
+                <div class="patient-card">
+                    <img src="img/patient3.png" alt="Patient Module 3" class="patient-image">
+                </div>
+                <div class="patient-card">
+                    <img src="img/patient4.png" alt="Patient Module 4" class="patient-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-cards">
+            <div class="contact-card contact-info">
+                <h2>VitalSys Care</h2>
+                <p class="contact-subtitle">Reach out to us anytime for questions, support, or appointment concerns.</p>
+                <div class="info-item">
+                    <img src="img/hours.png" alt="Hours" class="info-icon">
+                    <span><b>Operating Hours:</b> Monday to Saturday | 9:00 AM - 5:00 PM</span>
+                </div>
+                <div class="info-item">
+                    <img src="img/phone1.png" alt="Phone" class="info-icon">
+                    <span><b>Phone Number:</b> 0957 234 1726</span>
+                </div>
+                <div class="info-item">
+                    <img src="img/phone2.png" alt="Telephone" class="info-icon">
+                    <span><b>Telephone Number:</b> (02) 2244-3562</span>
+                </div>
+                <div class="info-item">
+                    <img src="img/email.png" alt="Email" class="info-icon">
+                    <span><b>Email:</b> care@vitalsys.com.ph</span>
+                </div>
+                <div class="info-item">
+                    <img src="img/location.png" alt="Location" class="info-icon">
+                    <span><b>Location:</b> South Union Drive, Arca South, Western Bicutan, Taguig City, Metro Manila</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <span class="footer-copyright">© 2025 VitalSys. All rights reserved.</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-brand">VitalSys</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="vitalsys-styles.css">
+    <div id="login-popup" class="login-popup-overlay" style="display:none;">
+        <div class="login-popup-panel">
+            <button class="login-popup-close" id="login-popup-close">&times;</button>
+            <h2>Login</h2>
+            <p>Welcome back! Log in to continue.</p>
+            
+            <form id="vitalsys-login-form">
+                <input type="text" id="vitalsys-username" placeholder="Username or Email" required>
+                <input type="password" id="vitalsys-password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+            
+            <div class="login-register-link">
+                Don't have an account? <a href="register.html">Create an Account.</a>
+            </div>
+        </div>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="login-popup.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
+    <script src="index.js"></script>
+</body>
+</html>

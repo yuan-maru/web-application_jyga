@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VitalSys</title>
+    <link rel="stylesheet" href="styles.css"> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/index.global.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js'></script>
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div style="width: 100%; padding-left: 1.5rem;">
+                <a href="#" id="admin-logout-link" class="admin-sidebar-link" style="margin-bottom: 1rem; display: inline-block;"><img src="img/logout.png" alt="Home" style="width: 30px; height: 30px;"></a>
+            </div>
+            <div class="admin-logo">
+                <img src="img/logo.png" alt="VitalSys Logo" style="width: 60px; margin-bottom: 0.5rem;">
+                <div class="admin-logo-text">VitalSys</div>
+                <div class="admin-logo-subtitle">ADMIN</div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin.html" class="active" data-content="dashboard">Dashboard</a>
+                <a href="patients-record.html" data-content="patient-profiles">Patient Records</a>
+                <a href="doctors.html" data-content="manage-users">Doctors Management</a>
+                <a href="staffs.html" data-content="patient-requests">Staff Management</a>
+                <a href="appointment-schedules.html" data-content="appointment-schedules">Appointment Schedules</a>
+            </nav>
+        </aside>
+        
+        <div class="admin-content-panel" id="admin-content-panel">
+            </div>
+
+    </div>
+    
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

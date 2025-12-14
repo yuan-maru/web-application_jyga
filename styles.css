@@ -1,0 +1,4329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: #0b8fac;
+    padding: 0.3rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    min-height: 60px;
+}
+
+.nav-container {
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.logo-img {
+    height: 35px;
+    width: auto;
+}
+
+.logo-text {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #fffbf5;
+    padding: 0.2rem 0 0 0;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    transition: color 0.3s ease;
+}
+
+.nav-links a.active-link {
+    color: #ffffff;
+}
+
+.nav-links a:hover {
+    color: #7bc1b7;
+}
+
+/* Hero Section Styles */
+.hero {
+    padding: 2rem 0;
+    width: 100%;
+}
+
+.hero-content {
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.hero h1 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.hero-text {
+    margin: 0;
+    text-align: left;
+}
+
+.hero-text p {
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.hero .book-btn {
+    display: inline-block;
+    margin: 1.5rem 0 0;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #7bc1b7;
+    color: #fffbf5;
+    border: none;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto;
+    min-width: 150px;
+}
+
+.hero .book-btn:hover {
+    background-color: #0b8fac;
+}
+
+/* Patients Showcase Section */
+.patients-showcase {
+    padding: 1rem 0;
+    width: 100%;
+}
+
+.patients-content {
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.patients-showcase .patients-content h2 {
+    font-size: 2.5rem !important;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #7bc1b7;
+    margin-bottom: 0.8rem;
+    text-align: left;
+}
+
+.patients-description {
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    color: #292929;
+    font-size: 1.1rem;
+}
+
+.patients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+}
+
+.patient-card {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.patient-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.patient-image:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    .patients-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .nav-container {
+        padding: 0 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+
+    .book-btn {
+        font-size: 1rem;
+        padding: 0.7rem 1.8rem;
+        text-decoration: none;
+    }
+
+    .patients-content {
+        padding: 0 1rem;
+    }
+
+    .patients-showcase h2 {
+        font-size: 1.8rem;
+    }
+
+    .patients-description {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .logo-img {
+        height: 30px;
+    }
+
+    .nav-links {
+        gap: 0.8rem;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-text p {
+        font-size: 0.85rem;
+    }
+
+    .book-btn {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.8rem;
+    }
+
+    .patients-showcase h2 {
+        font-size: 1.6rem;
+    }
+
+    .patients-description {
+        font-size: 0.85rem;
+    }
+
+    .patients-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Vision and Mission Section */
+.vision-mission {
+    padding: 2rem 0;
+    width: 100%;
+}
+
+.vm-content {
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.vm-content h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 2rem;
+    color: #0b8fac;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.vm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: 100%;
+}
+
+.vm-card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.vm-image {
+    width: 60px;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+.vm-card h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1.8rem;
+    color: #0b8fac;
+    margin-bottom: 0.5rem;
+}
+
+.vm-card p {
+    line-height: 1.6;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+/* Update responsive design for vision-mission section */
+@media screen and (max-width: 768px) {
+    .vm-content {
+        padding: 0 1rem;
+    }
+
+    .vm-grid {
+        gap: 1.5rem;
+    }
+
+    .vm-card {
+        padding: 1.2rem;
+    }
+
+    .vm-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .vm-card p {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .vm-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .vm-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .vm-card p {
+        font-size: 0.85rem;
+    }
+}
+
+/* Footer Styles */
+.site-footer {
+    background-color: #efecec;
+    padding: 1.1rem 0 1.1rem 0;
+    width: 100%;
+    margin-top: 2.5rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    padding: 0 1rem;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+}
+
+.footer-copyright {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #7bc1b7;
+    text-align: left;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    width: auto;
+}
+
+.footer-brand {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1.8rem;
+    color: #0b8fac;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0 0.5rem;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Regular.ttf') format('truetype');
+    font-weight: normal;
+}
+@font-face {
+    font-family: 'Poppins-Light';
+    src: url('fonts/Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+}
+@font-face {
+    font-family: 'Poppins-SemiBold';
+    src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+}
+
+/* Assign correct font weights for footer */
+.footer-title {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: normal;
+}
+.footer-social li {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-weight: 300;
+}
+.footer-brand {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+}
+
+@media screen and (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 0.5rem;
+    }
+    .footer-right {
+        justify-content: flex-start;
+        margin-top: 0.7rem;
+    }
+    .footer-brand {
+        font-size: 0.9rem;
+        padding: 0 0.4rem;
+    }
+    .footer-title {
+        font-size: 0.7rem;
+    }
+    .footer-social li {
+        font-size: 0.6rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .footer-content {
+        padding: 0 0.2rem;
+    }
+    .footer-right {
+        justify-content: flex-start;
+        margin-top: 0.7rem;
+    }
+    .footer-brand {
+        font-size: 0.7rem;
+        padding: 0 0.3rem;
+    }
+    .footer-social li {
+        font-size: 0.5rem;
+    }
+}
+
+.nav-person-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+.nav-person-icon:hover {
+    filter: brightness(0.8);
+}
+
+.login-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.login-popup-panel {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    min-width: 300px;
+    max-width: 90vw;
+    position: relative;
+    text-align: left;
+}
+
+.login-popup-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #0b8fac;
+    cursor: pointer;
+}
+
+.login-popup-panel h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.login-popup-panel input[type="text"],
+.login-popup-panel input[type="password"] {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.login-popup-panel input[type="text"]:focus,
+.login-popup-panel input[type="password"]:focus {
+    border-color: #7bc1b7;
+    outline: none;
+}
+
+.login-popup-panel button[type="submit"] {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1rem;
+    background: #0b8fac;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-popup-panel button[type="submit"]:hover {
+    background: #7bc1b7;
+}
+
+.login-register-link {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+}
+
+.login-register-link a {
+    color: #0b8fac;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    transition: color 0.2s;
+}
+
+.login-register-link a:hover {
+    color: #7bc1b7;
+}
+
+/* Registration Form Styles */
+.register-center {
+    min-height: 70vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+.register-form {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+    min-width: 340px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 2.5rem;
+}
+.register-form h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+.register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+}
+.register-form label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #0b8fac;
+    font-size: 1rem;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-weight: 300;
+}
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"],
+.register-form input[type="tel"],
+.register-form input[type="date"],
+.register-form select {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 1rem;
+    color: #292929;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+/* Light gray placeholder style for birthday date field in registration form */
+.register-form input[type="date"]:invalid::-webkit-datetime-edit,
+.register-form input[type="date"]:invalid::-webkit-datetime-edit-text,
+.register-form input[type="date"]:invalid::-webkit-datetime-edit-month-field,
+.register-form input[type="date"]:invalid::-webkit-datetime-edit-day-field,
+.register-form input[type="date"]:invalid::-webkit-datetime-edit-year-field {
+    color: #999;
+}
+
+.register-form input[type="date"]:valid::-webkit-datetime-edit,
+.register-form input[type="date"]:valid::-webkit-datetime-edit-text,
+.register-form input[type="date"]:valid::-webkit-datetime-edit-month-field,
+.register-form input[type="date"]:valid::-webkit-datetime-edit-day-field,
+.register-form input[type="date"]:valid::-webkit-datetime-edit-year-field {
+    color: #292929;
+}
+
+/* Slightly reduce space below the first row (Full Name & Username) on register form */
+.register-form .register-grid > div:nth-child(1) input,
+.register-form .register-grid > div:nth-child(2) input {
+    margin-bottom: 0.4rem;
+}
+.register-form input[type="text"]:focus,
+.register-form input[type="email"]:focus,
+.register-form input[type="password"]:focus,
+.register-form input[type="tel"]:focus,
+.register-form input[type="date"]:focus,
+.register-form select:focus {
+    border-color: #7bc1b7;
+    outline: none;
+}
+.register-form .full-width {
+    grid-column: 1 / 3;
+}
+.register-form button[type="submit"] {
+    width: 100%;
+    padding: 0.7rem;
+    background: #0b8fac;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+    grid-column: 1 / 3;
+}
+.register-form button[type="submit"]:hover {
+    background: #7bc1b7;
+}
+@media (max-width: 600px) {
+    .register-form {
+        min-width: 0;
+        max-width: 98vw;
+        padding: 1.2rem 0.5rem;
+        margin-top: 1.2rem;
+    }
+    .register-grid {
+        grid-template-columns: 1fr;
+    }
+    .register-form .full-width,
+    .register-form button[type="submit"] {
+        grid-column: 1 / 2;
+    }
+}
+
+.register-gender-group {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 0.2rem;
+}
+.register-gender-label {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-weight: 300;
+    color: #545454 !important;
+    font-size: 1rem;
+    margin: 0;
+}
+.register-gender-below {
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+}
+
+/* When the register form is inside the booking layout, let booking styles control width */
+.booking-wrapper .register-form {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    min-width: 0;
+    max-width: 1100px;
+    width: 100%;
+    margin: 2rem auto 0 auto;
+}
+
+/* FAQ Page Styles */
+.faqs-header {
+    padding: 2rem 0;
+    text-align: left;
+}
+
+.faqs-header h1 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    margin-bottom: 1rem;
+    padding: 0 1.5rem;
+}
+
+.faqs-header p {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #333;
+    max-width: 800px;
+    margin: 0;
+    padding: 0 1.5rem;
+    line-height: 1.4;
+}
+
+.faqs-categories {
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    margin: 0;
+}
+
+.faqs-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.category-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.category-card h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #7bc1b7;
+    margin-bottom: 1rem;
+}
+
+.category-card p {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #333;
+    line-height: 1.4;
+}
+
+.faqs-list {
+    max-width: 800px;
+    margin: 0;
+    padding: 0 1.5rem;
+}
+
+.faq-item {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.faq-item h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #7bc1b7;
+    margin-bottom: 1rem;
+}
+
+.faq-item p {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+    .faqs-categories {
+        padding: 1.5rem;
+    }
+
+    .faqs-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .faqs-header p {
+        font-size: 0.9rem;
+    }
+    
+    .category-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .category-card p {
+        font-size: 0.9rem;
+    }
+    
+    .faq-item h3 {
+        font-size: 1.2rem;
+    }
+    
+    .faq-item p {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .faqs-categories {
+        padding: 1rem;
+    }
+    
+    .faqs-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .faqs-header p {
+        font-size: 0.85rem;
+    }
+    
+    .category-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .category-card p {
+        font-size: 0.85rem;
+    }
+    
+    .faq-item h3 {
+        font-size: 1.1rem;
+    }
+    
+    .faq-item p {
+        font-size: 0.85rem;
+    }
+}
+
+.no-underline { text-decoration: none; }
+
+/* Admin Dashboard Styles */
+.admin-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #0b8fac;
+}
+.admin-sidebar {
+    width: 260px;
+    background: #0b8fac;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0 1rem 0;
+    min-height: 100vh;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.admin-logo {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    align-items: center;
+}
+.admin-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 1rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    transition: background 0.2s;
+    width: 80%;
+    text-align: left;
+}
+.admin-nav a.active, .admin-nav a:hover {
+    background: #fff;
+    color: #7bc1b7;
+}
+.admin-content-panel {
+    flex: 1;
+    background: #fff;
+    margin: 0;
+    border-radius: 0px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    padding: 2.5rem 2rem;
+    min-height: calc(100vh - 1.5rem);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 80px;
+        padding: 1rem 0;
+    }
+    .admin-nav a {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.5rem;
+        width: 90%;
+    }
+    .admin-content-panel {
+        margin: 0.5rem 0.5rem 0.5rem 0;
+        padding: 1.2rem 0.7rem;
+    }
+}
+.admin-logo-text {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 2.8rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0;
+}
+.admin-logo-subtitle {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #fff;
+    letter-spacing: 0;
+    line-height: 1;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+/* Admin Table Styles */
+.patient-table-wrapper {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 1.5rem 1rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+}
+.patient-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 1rem;
+    background: #fff;
+}
+.patient-table th, .patient-table td {
+    padding: 0.85rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.patient-table th {
+    background: #f8f7fc;
+    color: #7bc1b7;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-top: 1px solid #f0f0f0;
+}
+.patient-table tr:last-child td {
+    border-bottom: none;
+}
+.patient-table input[type="checkbox"] {
+    accent-color: #0b8fac;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+.status {
+    display: inline-block;
+    padding: 0.35em 1em;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+.status.pending {
+    background: #fff3e0; /* Light orange/yellow */
+    color: #0b8fac;
+}
+.status.in-process {
+    background: #f7e7ff;
+    color: #0b8fac;
+}
+.status.done {
+    background: #eafbe7;
+    color: #2e8b57;
+}
+.status.rejected {
+    background: #ffebee;
+    color: #c62828;
+}
+.action-btn {
+    background: #f8f7fc;
+    border: none;
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.3rem;
+    color: #0b8fac;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    margin: 0 0.2rem;
+    vertical-align: middle;
+    padding: 0;
+}
+.action-btn img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    margin: 0 auto;
+    pointer-events: none;
+    transition: transform 0.15s;
+}
+.action-btn:hover {
+    background: #b8e0d8;
+    color: #fff;
+    opacity: 1;
+}
+.action-btn:hover img, .action-btn:focus img {
+    transform: scale(1.15);
+}
+@media (max-width: 700px) {
+    .action-btn {
+        width: 2rem;
+        height: 2rem;
+    }
+    
+    .action-btn img {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .patient-table td:last-child {
+        padding-right: 0.5rem;
+    }
+    
+    .patient-table td:last-child .action-btn {
+        margin: 0 0.1rem;
+    }
+}
+
+/* Table Action Column Styles */
+.patient-table td:last-child {
+    white-space: nowrap;
+    text-align: center;
+    padding-right: 1rem;
+}
+
+.patient-table td:last-child .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0.2rem;
+}
+
+.patient-table td:last-child .action-btn:first-child {
+    margin-left: 0;
+}
+
+.patient-table td:last-child .action-btn:last-child {
+    margin-right: 0;
+}
+
+/* Action Button Colors */
+.action-btn.action-update {
+    background: #f8f7fc;
+    color: #0b8fac;
+}
+
+.action-btn.action-update:hover, .action-btn.action-update:focus {
+    background: #b8e0d8;
+    color: #fff;
+    opacity: 1;
+}
+
+.action-btn.action-delete {
+    background: #f8f7fc;
+    color: #7bc1b7;
+}
+
+.action-btn.action-delete:hover, .action-btn.action-delete:focus {
+    background: #b8e0d8;
+    color: #fff;
+    opacity: 1;
+}
+
+.action-btn.action-cancel {
+    background-color: #cc1e10;
+    color: #fff;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    border-radius: 4px;
+    width: auto;
+    height: auto;
+    padding: 0.3em 0.6em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.action-btn.action-edit {
+    background: #f8f7fc;
+    color: #7bc1b7;
+}
+
+.action-btn.action-edit:hover, .action-btn.action-edit:focus {
+    background: #b8e0d8;
+    color: #fff;
+    opacity: 1;
+}
+
+/* Patient Table Status Dropdown Styles */
+.status-dropdown {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 0.98rem;
+    border-radius: 20px;
+    border: 1.5px solid #e0e0e0;
+    padding: 0.3em 1.2em 0.3em 1em;
+    outline: none;
+    background: #f8f7fc;
+    color: #0b8fac;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    appearance: none;
+    min-width: 120px;
+    cursor: pointer;
+    margin: 0 auto;
+    display: block;
+}
+
+.patient-table td .action-btn {
+    display: inline-flex;
+    margin-right: 0.3rem;
+    vertical-align: middle;
+}
+.patient-table td .action-btn:last-child {
+    margin-right: 0;
+}
+
+.patient-table-section-title, #patient-request h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.patient-table td {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #333;
+}
+
+.patient-table td label, 
+.patient-table td input[type="text"], 
+.patient-table td input[type="date"],
+.patient-table td input[type="email"],
+.patient-table td input[type="tel"] {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #333;
+}
+
+.patient-table td input[type="text"]:focus,
+.patient-table td input[type="date"]:focus,
+.patient-table td input[type="email"]:focus,
+.patient-table td input[type="tel"]:focus {
+    color: #333;
+    outline: none;
+    border-color: #0b8fac;
+}
+
+.patient-table td select {
+    color: #333;
+}
+
+.patient-table td select:focus {
+    color: #333;
+    outline: none;
+    border-color: #0b8fac;
+}
+
+/* Ensure dropdowns in edit mode keep their color */
+.patient-table select.status-dropdown {
+    color: #0b8fac !important;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* Manage Users Section Styles */
+.manage-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.manage-users-header h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.add-user-btn {
+    background: #0b8fac !important;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.7rem 1.5rem;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.add-user-btn:hover {
+    background: #7bc1b7;
+    opacity: 1;
+}
+
+.add-user-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.undo-delete-btn {
+    display: none;
+    padding: 0.5em 1.2em;
+    background: #0b8fac;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    cursor: pointer;
+}
+
+.undo-delete-btn:hover {
+    background: #0a7a95;
+    opacity: 1;
+}
+
+.user-type {
+    color: #0b8fac;
+    width: 100%;
+    text-align: center;
+}
+
+.user-type.editing {
+    color: #7bc1b7;
+    text-align: center;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 0.2em 0.5em;
+    color: #333;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+}
+
+.gender-select {
+    width: 100%;
+    padding: 0.2em 0.5em;
+    color: #333;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+}
+
+.edit-input::placeholder {
+    color: #999;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+}
+
+.action-save img {
+    width: 18px;
+    height: 18px;
+    filter: hue-rotate(90deg);
+}
+
+.action-cancel img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+}
+
+/* Admin Section Styles */
+.patient-request-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.patient-status {
+    color: #0b8fac;
+    text-align: center;
+}
+
+.patient-status.editing {
+    color: #7bc1b7;
+    width: 100%;
+    text-align: center;
+}
+
+.patient-edit-input {
+    width: 100%;
+    padding: 0.2em 0.5em;
+}
+
+.patient-action-save img {
+    width: 18px;
+    height: 18px;
+    filter: hue-rotate(90deg);
+}
+
+.patient-action-cancel img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+}
+
+.patient-table td:last-child {
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Admin Section Header Card Styles */
+.admin-section-header {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-section-header h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.admin-section-header p {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #666;
+    font-size: 1rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.admin-section-header .header-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .admin-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .admin-section-header .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* Table Content Alignment */
+.patient-table th, 
+.patient-table td {
+    padding: 0.85rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.patient-table th {
+    background: #f8f7fc;
+    color: #7bc1b7;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Status Dropdown Centering */
+.status-dropdown {
+    margin: 0 auto;
+    display: block;
+}
+
+/* Table Input Fields Centering */
+.patient-table input[type="text"],
+.patient-table input[type="date"],
+.patient-table input[type="email"],
+.patient-table input[type="tel"],
+.patient-table select {
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* Responsive Table Styles */
+@media (max-width: 700px) {
+    .patient-table th, 
+    .patient-table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Medical Records Card Layout */
+.medical-records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.medical-record-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+}
+
+.record-header {
+    background: #f8f7fc;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.record-id {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.1rem;
+}
+
+.record-date {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.record-content {
+    padding: 1.5rem;
+}
+
+.record-section {
+    margin-bottom: 1.5rem;
+}
+
+.record-section:last-child {
+    margin-bottom: 0;
+}
+
+.record-section h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-item label {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.info-item span {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #333;
+    font-size: 1rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.status-badge.completed {
+    background: #eafbe7;
+    color: #2e8b57;
+}
+
+.status-badge.pending {
+    background: #fff3e0;
+    color: #7bc1b7;
+}
+
+@media (max-width: 768px) {
+    .medical-records-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .record-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Patient Records Page Styles */
+.patient-profiles-header {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.patient-profiles-header h1 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #333;
+    margin-bottom: 0;
+}
+
+.patient-profiles-header p {
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: 0;
+    margin-bottom: 1.3rem;
+}
+
+.patient-profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(800px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+}
+
+.patient-profile-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+}
+
+.patient-header {
+    background: #f8f7fc;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.patient-id {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.1rem;
+}
+
+.patient-status {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.patient-status.available {
+    background: #eafbe7;
+    color: #2e8b57;
+}
+
+.patient-content {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+}
+
+.patient-image-container {
+    width: 100%;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.patient-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.patient-info-grid {
+    display: grid;
+    grid-template-areas:
+        "basic basic"
+        "physical personality"
+        "medical compatibility"
+        "about about";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    gap: 1.2rem;
+}
+
+.patient-info-section {
+    background: #f8f7fc;
+    padding: 1.2rem;
+    border-radius: 8px;
+}
+
+.patient-info-section.basic-info { grid-area: basic; }
+.patient-info-section.physical { grid-area: physical; }
+.patient-info-section.personality { grid-area: personality; }
+.patient-info-section.medical { grid-area: medical; }
+.patient-info-section.compatibility { grid-area: compatibility; }
+.patient-info-section.about { grid-area: about; }
+
+.patient-info-section h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #7bc1b7;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-item label {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #4d4848;
+    font-size: 0.9rem;
+}
+
+.info-item span {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #333;
+    font-size: 1rem;
+}
+
+@media (max-width: 1200px) {
+    .patient-profiles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .patient-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .patient-image-container {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .patient-info-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "basic"
+            "physical"
+            "personality"
+            "medical"
+            "compatibility"
+            "about";
+    }
+}
+
+@media (max-width: 768px) {
+    .patient-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .patient-info-section .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Image Viewer Modal Styles */
+.image-viewer-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.image-viewer-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.image-viewer-content .close-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+.patient-image-container {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.patient-image-container:hover {
+    transform: scale(1.02);
+}
+
+/* Dashboard Styles */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem;
+    grid-template-areas:
+        "patient-section"
+        "user-section"
+        "patient-requests-section"
+        "appointment-schedules-section";
+}
+
+/* Assign grid areas to elements */
+
+/* Create containers for each section's content */
+.patient-profiles-section {
+    grid-area: patient-section;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    grid-template-areas:
+        "patient-title-area"
+        "patient-stats-area";
+}
+
+.manage-users-section {
+    grid-area: user-section;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    grid-template-areas:
+        "user-title-area"
+        "user-stats-area";
+}
+
+/* New section containers */
+.patient-requests-section {
+    grid-area: patient-requests-section;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    grid-template-areas:
+        "patient-requests-title-area"
+        "patient-requests-content-area";
+}
+
+.patient-requests-section {
+    grid-area: patient-requests-section;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    grid-template-areas:
+        "patient-requests-title-area"
+        "patient-requests-content-area";
+}
+
+.appointment-schedules-section {
+    grid-area: appointment-schedules-section;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    grid-template-areas:
+        "appointment-schedules-title-area"
+        "appointment-schedules-content-area";
+}
+
+/* Assign titles to their section areas */
+.grid-title.patient-profiles-title { grid-area: patient-title-area; margin-bottom: 0; }
+.grid-title.manage-users-title { grid-area: user-title-area; margin-bottom: 0; }
+/* Assign new titles to their section areas */
+.grid-title.patient-requests-title,
+.grid-title.patient-requests-title { grid-area: patient-requests-title-area; margin-bottom: 0; }
+.grid-title.appointment-schedules-title { grid-area: appointment-schedules-title-area; margin-bottom: 0; }
+
+/* Style for the containers holding the statistic cards */
+.patient-profiles-stats-container,
+.user-stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Style for the content containers within the new sections */
+.patient-requests-content,
+.patient-requests-content,
+.appointment-schedules-content {
+    grid-area: var(--content-area);
+    display: grid;
+}
+
+/* Define content areas using variables for flexibility */
+.patient-requests-section > .patient-requests-content { --content-area: patient-requests-content-area; }
+.patient-requests-section > .patient-requests-content { --content-area: patient-requests-content-area; }
+.appointment-schedules-section > .appointment-schedules-content { --content-area: appointment-schedules-content-area; }
+
+/* Specific styles for the internal layouts of new sections */
+/* Update admin section layout to match appointments */
+.patient-requests-content,
+.patient-requests-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.patient-request-stats-and-chart,
+.patient-request-stats-and-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.patient-request-stats,
+.patient-request-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.patient-stats-chart-card,
+.patient-stats-chart-card {
+    height: 250px;
+}
+
+.patient-calendar-card,
+.patient-calendar-card {
+    height: 408px;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+}
+
+#adoptionCalendar,
+#patientCalendar {
+    flex: 1;
+    min-height: 0;
+}
+
+/* FullCalendar custom styles */
+.fc {
+    height: 100%;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.fc .fc-toolbar {
+    margin-bottom: 1.5em !important;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.3em !important;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+}
+
+.fc .fc-button {
+    padding: 0.5em 1em !important;
+    font-size: 1em !important;
+    background-color: #0b8fac !important;
+    border-color: #0b8fac !important;
+}
+
+.fc .fc-button:hover {
+    background-color: #0b8fac !important;
+    border-color: #0b8fac !important;
+}
+
+.fc .fc-daygrid-day {
+    height: 3em !important;
+}
+
+.fc .fc-daygrid-day-number {
+    font-size: 1em !important;
+    padding: 0.3em !important;
+}
+
+.fc .fc-event {
+    font-size: 0.9em !important;
+    padding: 0.2em 0.4em !important;
+    margin: 0.2em 0 !important;
+}
+
+.fc .fc-daygrid-body {
+    width: 100% !important;
+}
+
+.fc .fc-scrollgrid {
+    border: none !important;
+}
+
+.fc .fc-scrollgrid-section > * {
+    border: none !important;
+}
+
+.fc .fc-daygrid-day-frame {
+    padding: 0.05em !important;
+}
+
+
+.appointment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.appointment-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.mini-calendar {
+    margin-top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #f8f7fc;
+    padding: 0.6rem;
+    border-radius: 8px;
+}
+
+#appointmentCalendar {
+    flex: 1;
+    min-height: 120px;
+    max-height: 250px;
+}
+
+/* Responsive adjustments for new sections */
+@media (max-width: 1200px) {
+    .patient-requests-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .patient-requests-content {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-request-stats {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    
+
+    .appointment-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mini-calendar {
+        margin-top: 1.5rem;
+    }
+    
+    #appointmentCalendar {
+        max-height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .patient-requests-content {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-request-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Remove direct assignment of cards to main grid areas */
+.dashboard-card.patient-stats-card.total-patients { grid-area: auto; }
+.dashboard-card.patient-stats-card.available-patients { grid-area: auto; }
+.dashboard-card.user-stats-card.total-registered { grid-area: auto; }
+.dashboard-card.user-stats-card.new-month { grid-area: auto; }
+
+/* Style for grid titles */
+.grid-title {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.8rem;
+    text-align: left;
+}
+
+/* Basic card styles */
+.dashboard-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 1.2rem;
+}
+
+/* Adjust card sizes */
+.dashboard-card.patient-stats-card,
+.dashboard-card.user-stats-card {
+    min-width: 0;
+    width: 100%;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: center;
+}
+
+.stat-label {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #4d4848;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.stat-value {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 2rem;
+    text-align: center;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "patient-section"
+            "user-section"
+            "patient-requests-section"
+            "patient-requests-section"
+            "appointment-schedules-section";
+    }
+    
+    .patient-profiles-stats-container,
+    .user-stats-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .dashboard-card {
+        padding: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+    
+    .stat-label {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "patient-section"
+            "user-section"
+            "patient-requests-section"
+            "patient-requests-section"
+            "appointment-schedules-section";
+    }
+
+    .patient-profiles-stats-container,
+    .user-stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .dashboard-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "patient-section"
+            "user-section"
+            "patient-requests-section"
+            "patient-requests-section"
+            "appointment-schedules-section";
+    }
+
+    .patient-profiles-stats-container,
+    .user-stats-container {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .dashboard-card {
+        padding: 0.6rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .stat-label {
+        font-size: 0.7rem;
+    }
+}
+
+/* Appointment Types Styles */
+.appointment-types {
+    margin-top: 1.5rem;
+}
+
+.appointment-types h4 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.type-item {
+    background: #f8f7fc;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.type-label {
+    display: block;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.type-value {
+    display: block;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+/* Mini Calendar Styles */
+.mini-calendar {
+    margin-top: 1.5rem;
+    background: #f8f7fc;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+#appointmentCalendar {
+    width: 100%;
+    height: 200px;
+}
+
+/* Recent Medical Updates Styles */
+.recent-medical-updates {
+    margin-top: 1.5rem;
+}
+
+.recent-medical-updates h4 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.recent-medical-updates .patient-table td {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+}
+
+/* Responsive Styles for New Sections */
+@media (max-width: 768px) {
+    .type-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .recent-medical-updates .patient-table,
+    .recent-medical-updates .patient-table {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .type-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .type-item {
+        padding: 0.6rem;
+    }
+    
+    .type-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* Appointment Grid Layout */
+.appointment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.appointment-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.mini-calendar {
+    margin-top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #f8f7fc;
+    padding: 0.6rem;
+    border-radius: 8px;
+}
+
+#appointmentCalendar {
+    flex: 1;
+    min-height: 120px;
+    max-height: 140px;
+}
+
+/* Adjust calendar header and event styles */
+.fc .fc-toolbar {
+    margin-bottom: 0.2em !important;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 0.85em !important;
+}
+
+.fc .fc-button {
+    padding: 0.15em 0.3em !important;
+    font-size: 0.75em !important;
+}
+
+.fc .fc-daygrid-day {
+    height: 1.5em !important;
+}
+
+.fc .fc-daygrid-day-number {
+    font-size: 0.75em !important;
+    padding: 0.1em !important;
+}
+
+.fc .fc-event {
+    font-size: 0.65em !important;
+    padding: 0.05em 0.15em !important;
+    margin: 0.05em 0 !important;
+}
+
+.fc .fc-daygrid-body {
+    width: 100% !important;
+}
+
+.fc .fc-scrollgrid {
+    border: none !important;
+}
+
+.fc .fc-scrollgrid-section > * {
+    border: none !important;
+}
+
+.fc .fc-daygrid-day-frame {
+    padding: 0.05em !important;
+}
+
+@media (max-width: 768px) {
+    .appointment-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mini-calendar {
+        margin-top: 1.5rem;
+    }
+    
+    #appointmentCalendar {
+        min-height: 110px;
+        max-height: 130px;
+    }
+}
+
+/* Loading Indicator Styles */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.loading-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0b8fac;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Styles for My Profile Page */
+.main-content {
+    flex-grow: 1;
+}
+
+.profile-nav {
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.profile-nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: space-around; /* Adjust as needed */
+}
+
+.profile-nav li {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.profile-nav a {
+    display: block;
+    padding: 1rem 0.5rem;
+    text-decoration: none;
+    color: #333;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 1rem;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.profile-nav a:hover {
+    color: #0b8fac;
+    border-bottom-color: #0b8fac;
+}
+
+.profile-nav a.active {
+    color: #0b8fac;
+    border-bottom-color: #0b8fac;
+}
+
+.content-panel {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 1.5rem;
+    min-height: 300px;
+}
+
+.content-panel h2 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.8rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    color: #666;
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .profile-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-nav li {
+        flex-grow: unset;
+    }
+
+    .profile-nav a {
+        padding: 0.8rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Styles for My Profile Page - Specific Profile Content */
+.profile-overview {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.profile-picture-section {
+    margin-bottom: 0;
+    padding: 1.5rem;
+    background: #f8f7fc;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.profile-info-section {
+    margin-bottom: 0;
+    padding: 1.5rem;
+    background: #f8f7fc;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    flex-grow: 1; /* Allow growing to fill space */
+}
+
+.profile-password-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f8f7fc;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.profile-picture-section h3,
+.profile-info-section h3,
+.profile-password-section h3 {
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    color: #0b8fac;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.profile-picture-container {
+    display: flex;
+    flex-direction: column; /* Stack image and button vertically */
+    align-items: center;
+    gap: 1rem; /* Reduced gap */
+}
+
+.profile-picture-container img {
+    width: 100px;
+    height: 100px;
+    border-radius: 4px; /* Make it square */
+    object-fit: cover;
+    border: 3px solid #0b8fac;
+}
+
+
+
+
+/* Adjust .info-grid within profile sections if needed */
+.profile-info-section .info-grid {
+     /* Inherits from .info-grid, no specific changes needed unless layout differs */
+     gap: 1.2rem; /* Adjust gap for info items */
+}
+
+@media (max-width: 768px) { /* Adjust breakpoint if needed */
+    .profile-overview {
+        flex-direction: column; /* Stack sections on smaller screens */
+        gap: 1.5rem;
+    }
+
+    .profile-picture-container {
+         flex-direction: row; /* Arrange image and button horizontally on small screens */
+         justify-content: center;
+         gap: 1.5rem;
+    }
+
+    .profile-info-section .info-grid {
+        grid-template-columns: 1fr; /* Stack info items on smallest screens */
+    }
+}
+
+
+.about-title {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 2rem;
+    color: #7bc1b7;
+    border-bottom: 2px solid #7bc1b7;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   Styles from admin.html
+   ============================================ */
+
+@font-face {
+    font-family: 'Poppins-SemiBold';
+    src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+}
+
+.patient-info-section label {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-weight: 600;
+}
+
+/* Logout Confirmation Modal */
+.logout-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.logout-modal.active {
+    display: flex;
+}
+
+.logout-modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.5rem;
+    max-width: 400px;
+    width: 85%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logout-modal-icon {
+    display: block;
+    margin: 0 auto 0.75rem auto;
+    width: 50px;
+    height: 50px;
+}
+
+.logout-modal-content h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    font-size: 1.3rem;
+    margin: 0 0 0.4rem 0;
+    text-align: center;
+}
+
+.logout-modal-content p {
+    font-family: 'Poppins-Light', sans-serif;
+    color: #999;
+    font-size: 0.85rem;
+    margin: 0 0 0 0;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.logout-modal-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 1.2rem;
+}
+
+.logout-modal-btn {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logout-modal-btn:hover {
+    opacity: 0.9;
+}
+
+.logout-modal-confirm {
+    background: #0b8fac;
+    color: #fff;
+}
+
+.logout-modal-cancel {
+    background: #7bc1b7;
+    color: #fff;
+}
+
+/* ============================================
+   Styles from appointment-schedules.html
+   ============================================ */
+
+@font-face {
+    font-family: 'Poppins-Light';
+    src: url('fonts/Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+}
+
+/* Appointment Table Styles (appointment-schedules specific) */
+.patient-table-wrapper {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 1.5rem 1rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.patient-table th, .patient-table td {
+    padding: 0.85rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.patient-table th {
+    background: #f8f7fc;
+    color: #7bc1b7;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.patient-table td {
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 0.85rem;
+    color: #292929;
+}
+
+.patient-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status dropdown (appointment-schedules specific) */
+.status-dropdown {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 0.75rem;
+    color: #292929;
+    background: #fff;
+    cursor: pointer;
+    min-width: 120px;
+    text-align: center;
+}
+
+.status-dropdown:focus {
+    outline: none;
+    border-color: #0b8fac;
+}
+
+.status-dropdown:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #f5f5f5;
+}
+
+/* Center status column content */
+.patient-table td:nth-child(13) {
+    text-align: center;
+}
+
+/* Edit input styles */
+.edit-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #292929;
+    box-sizing: border-box;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #0b8fac;
+}
+
+/* Gender select styles */
+.gender-select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Poppins-Light', Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #292929;
+    background: #fff;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+/* Action button hover styles */
+.add-user-btn:hover {
+    background: #7bc1b7 !important;
+}
+
+.action-btn.action-delete:hover, .action-btn.action-delete:focus {
+    background: #b8e0d8;
+    color: white;
+    opacity: 1;
+}
+
+.action-btn.action-edit:hover, .action-btn.action-edit:focus {
+    background: #b8e0d8;
+    color: white;
+    opacity: 1;
+}
+
+.action-btn.action-approve:hover, .action-btn.action-approve:focus {
+    background: #b8e0d8;
+    color: white;
+    opacity: 1;
+}
+
+.action-btn.action-edit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.action-btn.action-save {
+    padding: 0.5rem 1.5rem;
+    background: #7bc1b7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    width: auto;
+}
+
+.action-btn.action-save:hover {
+    background: #6ba8a0;
+    opacity: 1;
+}
+
+/* Appointment Modal Styles */
+.appointment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.appointment-modal.active {
+    display: flex;
+}
+
+.appointment-modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.appointment-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.appointment-modal-header h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    margin: 0;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.appointment-modal-header h2 img {
+    width: 24px;
+    height: 24px;
+}
+
+.appointment-modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #4d4848;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.appointment-modal-close:hover {
+    color: #0b8fac;
+}
+
+.appointment-form-section {
+    margin-bottom: 2rem;
+}
+
+.appointment-form-section:first-of-type {
+    margin-bottom: 0;
+}
+
+.appointment-form-section:last-of-type {
+    margin-top: 0;
+}
+
+.appointment-form-section h3 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #7bc1b7;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.appointment-form-section:last-of-type h3 {
+    margin-bottom: 0;
+}
+
+.appointment-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.appointment-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #4d4848;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 0.95rem;
+}
+
+.appointment-form-group input,
+.appointment-form-group select,
+.appointment-form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins-Light', sans-serif;
+    color: #292929;
+    box-sizing: border-box;
+}
+
+.appointment-form-group input::placeholder,
+.appointment-form-group textarea::placeholder {
+    color: #999;
+}
+
+.appointment-form-group select {
+    color: #292929;
+}
+
+.appointment-form-group select option:disabled {
+    color: #999 !important;
+}
+
+.appointment-form-group select:invalid,
+.appointment-form-group select option[value=""]:checked {
+    color: #999;
+}
+
+.appointment-form-group select option:not(:disabled) {
+    color: #292929;
+}
+
+/* Style select when placeholder option is selected */
+.appointment-form-group select option[value=""] {
+    color: #999;
+}
+
+.appointment-form-group input[type="date"] {
+    color: #999;
+}
+
+.appointment-form-group input[type="date"]:valid {
+    color: #292929;
+}
+
+.appointment-form-group input:focus,
+.appointment-form-group select:focus,
+.appointment-form-group textarea:focus {
+    outline: none;
+    border-color: #0b8fac;
+}
+
+.appointment-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.appointment-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.appointment-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.appointment-modal-btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.appointment-modal-btn-cancel {
+    background-color: #7bc1b7;
+    color: white;
+}
+
+.appointment-modal-btn-cancel:hover {
+    background-color: #6ba8a0;
+}
+
+.appointment-modal-btn-save {
+    background-color: #0b8fac;
+    color: white;
+}
+
+.appointment-modal-btn-save:hover {
+    background-color: #0a7a95;
+}
+
+@media (max-width: 768px) {
+    .appointment-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   Styles from booking.html
+   ============================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8fb;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-wrapper {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 3rem auto;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    padding: 2.5rem 3rem;
+}
+
+/* More compact wrapper for registration page */
+.register-wrapper {
+    margin: 1.5rem auto;
+    padding: 0.9rem 2rem;
+}
+
+.booking-header h1 {
+    color: #0b8fac;
+    margin: 0;
+    font-size: 2.2rem;
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+.booking-header p {
+    color: #999;
+    margin-top: 0.5rem;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.booking-form {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* On the registration page, make the form a single full-width column */
+.register-form.booking-form,
+.booking-form.register-form {
+    grid-template-columns: 1fr;
+}
+
+.booking-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Tighter vertical spacing between rows on registration form */
+.register-form.booking-form .booking-form-section {
+    gap: 0.6rem;
+}
+
+.booking-field-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.booking-field-row .booking-field {
+    flex: 1;
+}
+
+/* Registration form rows: exact 3 equal-width columns */
+.register-form.booking-form .booking-field-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
+}
+
+.register-form.booking-form .booking-field-row .booking-field {
+    flex: none;
+}
+
+.booking-section-title {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1.2rem;
+    color: #0b8fac;
+    margin: -1rem 0 -1rem 0;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.booking-field-full {
+    grid-column: 1 / -1;
+}
+
+.booking-field label {
+    font-size: 0.9rem;
+    color: #292929;
+    margin-bottom: 0.4rem;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+    padding: 0.9rem 1rem 0.9rem 2.7rem;
+    border: 1px solid #dde5ec;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Poppins-Light', sans-serif;
+    color: #292929;
+}
+
+.booking-field i {
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    color: #7bc1b7;
+    font-size: 1rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+/* Tighter icon/text alignment for registration form fields only */
+.register-form.booking-form .booking-field input,
+.register-form.booking-form .booking-field select,
+.register-form.booking-form .booking-field textarea {
+    padding: 0.9rem 1rem 0.9rem 2.4rem;
+}
+
+.register-form.booking-form .booking-field i {
+    left: 0.8rem;
+    top: 45%;
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+    color: #999;
+}
+
+.booking-field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+}
+
+.booking-field input[type="date"]:invalid::-webkit-datetime-edit {
+    color: #999;
+}
+
+.booking-field input[type="date"]:valid::-webkit-datetime-edit,
+.booking-field input[type="date"]:valid::-webkit-datetime-edit-text,
+.booking-field input[type="date"]:valid::-webkit-datetime-edit-month-field,
+.booking-field input[type="date"]:valid::-webkit-datetime-edit-day-field,
+.booking-field input[type="date"]:valid::-webkit-datetime-edit-year-field {
+    color: #292929;
+}
+
+.booking-field input[type="date"]:focus::-webkit-datetime-edit,
+.booking-field input[type="date"]:focus::-webkit-datetime-edit-text,
+.booking-field input[type="date"]:focus::-webkit-datetime-edit-month-field,
+.booking-field input[type="date"]:focus::-webkit-datetime-edit-day-field,
+.booking-field input[type="date"]:focus::-webkit-datetime-edit-year-field {
+    color: #292929;
+}
+
+.booking-field input[type="date"]:not(:invalid) {
+    color: #292929;
+}
+
+.booking-field select:invalid {
+    color: #999;
+}
+
+.booking-field select option[value=""][disabled] {
+    color: #999;
+}
+
+.booking-field select option:not([value=""]) {
+    color: #292929;
+}
+
+.booking-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.booking-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 10px;
+    background: #7bc1b7;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    cursor: pointer;
+}
+
+/* Reduce space above the Register button and its height on registration page */
+.register-wrapper .booking-submit {
+    margin-top: 0.4rem;
+    padding: 0.7rem 2.3rem;
+}
+
+.booking-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-modal.active {
+    display: flex;
+}
+
+.booking-modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.booking-modal-icon {
+    display: block;
+    margin: 0 auto 1rem auto;
+    width: 60px;
+    height: 60px;
+}
+
+.booking-modal-content h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    font-size: 1.5rem;
+    margin: 0 0 0 0;
+    text-align: center;
+}
+
+.booking-modal-loading {
+    display: none;
+    text-align: center;
+    padding: 2rem 0 0 0;
+}
+
+.booking-modal-loading.active {
+    display: block;
+}
+
+.booking-modal-loading-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0b8fac;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.booking-modal-loading p {
+    font-family: 'Poppins-Light', sans-serif;
+    color: #292929;
+    font-size: 1rem;
+    margin: 0 0 0 0;
+}
+
+.booking-success-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-success-modal.active {
+    display: flex;
+}
+
+.booking-success-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.5rem 2.5rem 1.5rem 2.5rem;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.booking-success-icon {
+    display: block;
+    margin: 0 auto 1rem auto;
+    width: 60px;
+    height: 60px;
+}
+
+.booking-success-content h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #218600;
+    font-size: 1.5rem;
+    margin: 0 0 0 0;
+    white-space: nowrap;
+}
+
+.booking-success-subtitle {
+    font-family: 'Poppins-Light', sans-serif;
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.booking-modal-content p {
+    font-family: 'Poppins-Light', sans-serif;
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0 0 0 0;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.booking-modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.booking-modal-btn {
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.booking-modal-btn:hover {
+    opacity: 0.9;
+}
+
+.booking-modal-confirm {
+    background: #0b8fac;
+    color: #fff;
+}
+
+.booking-modal-cancel {
+    background: #7bc1b7;
+    color: #fff;
+}
+
+.contact-section {
+    padding: 3rem 60px;
+    background-color: #f8fbfd;
+}
+
+.contact-subtitle {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 1.1rem;
+    color: #999;
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.contact-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    padding: 2.5rem;
+}
+
+.contact-card h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    margin-bottom: 0;
+    font-size: 2rem;
+}
+
+.contact-info .info-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+    color: #4d4d4d;
+    font-size: 0.95rem;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item span {
+    display: inline;
+    text-align: left;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item span b {
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item .info-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.contact-info {
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .booking-wrapper {
+        margin: 2rem 1rem;
+        padding: 2rem;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-submit {
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .contact-section {
+        padding: 2rem 1rem;
+    }
+}
+
+/* ============================================
+   Styles from doctors.html
+   ============================================ */
+
+/* Note: Some styles may already exist above, but included here for completeness */
+.patient-info-section label {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-weight: 600;
+}
+
+.action-btn.action-save {
+    padding: 0.5rem 1.5rem;
+    background: #7bc1b7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins-SemiBold', Arial, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    width: auto;
+}
+
+.action-btn.action-save:hover {
+    background: #6ba8a0;
+}
+
+/* ============================================
+   Styles from index.html
+   ============================================ */
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Light.ttf') format('truetype');
+}
+
+.hero {
+    background-image: url('img/clinic.png');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    background-color: rgba(67, 77, 80, 0.5);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 60px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+}
+
+.hero-content .hero-text p {
+    color: #ffffff;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+.hero-content .highlight {
+    color: #ffffff;
+}
+
+.hero-title {
+    display: block;
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+}
+
+.hero-tagline {
+    display: block;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    margin-top: 0;
+}
+
+.hero .book-btn {
+    background-color: #7bc1b7;
+    color: #ffffff;
+}
+
+.hero .book-btn:hover {
+    background-color: #7bc1b7;
+}
+
+.patients-showcase h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1.8rem;
+    color: #0b8fac !important;
+    border-bottom: 2px solid #0b8fac;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.patients-content h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1.8rem;
+    color: #0b8fac !important;
+    border-bottom: 2px solid #0b8fac;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.vm-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    flex: 1;
+}
+
+.vm-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.vm-image {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.vm-card h3 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1.8rem;
+    color: #0b8fac;
+    margin: 0;
+}
+
+.vm-card p {
+    font-size: 1.1rem;
+    color: #292929;
+    line-height: 1.7;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.patients-showcase {
+    padding: 1rem 0;
+    width: 100%;
+}
+
+.patients-content {
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.patients-showcase .patients-content h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 2.5rem;
+    color: #0b8fac;
+    margin-bottom: 0.8rem;
+    text-align: left;
+    border-bottom: 2px solid #7bc1b7;
+    padding-bottom: 0.5rem;
+}
+
+.patients-description {
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    color: #292929;
+    font-size: 1.1rem;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.patients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+}
+
+.patient-card {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.patient-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.patient-image:hover {
+    transform: scale(1.05);
+}
+
+.contact-section {
+    padding: 3rem 60px;
+    background-color: #f8fbfd;
+}
+
+.contact-subtitle {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 1.1rem;
+    color: #999;
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    padding: 2.5rem;
+}
+
+/* Heading style for contact cards */
+.contact-card h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    margin-bottom: 0;
+    font-size: 2rem;
+}
+
+.contact-info h3 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #333;
+    margin-bottom: 1.2rem;
+}
+
+.contact-info .info-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+    color: #4d4d4d;
+    font-size: 0.95rem;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item span {
+    display: inline;
+    text-align: left;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item span b {
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.contact-info .info-item .info-icon-container {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #0b8fac;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-info .info-item .info-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.contact-info {
+    text-align: left;
+}
+
+.contact-info .info-item i {
+    color: #0b8fac;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+    .patients-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .contact-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-right {
+        padding-top: 0.5rem;
+    }
+}
+
+/* ============================================
+   Styles from patients-record.html
+   ============================================ */
+
+.patient-status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.patient-status.available {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.patient-status.adopted {
+    background-color: #f44336;
+    color: white;
+}
+
+.action-btn.action-view {
+    background: #f8f7fc;
+    color: #0b8fac;
+}
+
+.action-btn.action-view:hover, .action-btn.action-view:focus {
+    background: #b8e0d8;
+    color: white;
+    opacity: 1;
+}
+
+.action-btn.action-delete:hover, .action-btn.action-delete:focus {
+    background: #b8e0d8;
+    color: white;
+    opacity: 1;
+}
+
+.add-user-btn:hover {
+    background: #7bc1b7 !important;
+}
+
+.undo-delete-btn {
+    padding: 0.75rem 1.5rem;
+    background: #0b8fac;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.undo-delete-btn:hover {
+    background: #0a7a95;
+}
+
+/* Patient Details Modal */
+.patient-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.patient-modal.active {
+    display: flex;
+}
+
+.patient-modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.patient-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.patient-modal-header h2 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    margin: 0;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.patient-modal-header h2 img {
+    width: 24px;
+    height: 24px;
+}
+
+.patient-modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #4d4848;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patient-modal-close:hover {
+    color: #0b8fac;
+}
+
+.patient-form-section {
+    margin-bottom: 2rem;
+}
+
+.patient-form-section:first-of-type {
+    margin-bottom: 0;
+}
+
+.patient-form-section:last-of-type {
+    margin-top: 0;
+}
+
+.patient-form-section h3 {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #7bc1b7;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.patient-form-section:last-of-type h3 {
+    margin-bottom: 0;
+}
+
+.patient-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.patient-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #4d4848;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 0.95rem;
+}
+
+.patient-form-group input,
+.patient-form-group select,
+.patient-form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins-Light', sans-serif;
+    color: #292929;
+    box-sizing: border-box;
+}
+
+.patient-form-group input:focus,
+.patient-form-group select:focus,
+.patient-form-group textarea:focus {
+    outline: none;
+    border-color: #0b8fac;
+}
+
+.patient-form-group input::placeholder,
+.patient-form-group textarea::placeholder {
+    color: #999;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.patient-form-group input[type="date"]:invalid::-webkit-datetime-edit,
+.patient-form-group input[type="date"]:invalid::-webkit-datetime-edit-text,
+.patient-form-group input[type="date"]:invalid::-webkit-datetime-edit-month-field,
+.patient-form-group input[type="date"]:invalid::-webkit-datetime-edit-day-field,
+.patient-form-group input[type="date"]:invalid::-webkit-datetime-edit-year-field {
+    color: #999;
+}
+
+.patient-form-group input[type="date"]:valid::-webkit-datetime-edit,
+.patient-form-group input[type="date"]:valid::-webkit-datetime-edit-text,
+.patient-form-group input[type="date"]:valid::-webkit-datetime-edit-month-field,
+.patient-form-group input[type="date"]:valid::-webkit-datetime-edit-day-field,
+.patient-form-group input[type="date"]:valid::-webkit-datetime-edit-year-field {
+    color: #292929;
+}
+
+.patient-form-group select:invalid,
+.patient-form-group select option[value=""]:checked {
+    color: #999;
+}
+
+.patient-form-group select option:not(:disabled) {
+    color: #292929;
+}
+
+.patient-form-group select option[value=""][disabled] {
+    color: #999;
+}
+
+.patient-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.patient-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.patient-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.patient-modal-btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.patient-modal-btn-cancel {
+    background-color: #7bc1b7;
+    color: white;
+}
+
+.patient-modal-btn-cancel:hover {
+    background-color: #6ba8a0;
+}
+
+.patient-modal-btn-save {
+    background-color: #0b8fac;
+    color: white;
+}
+
+.patient-modal-btn-save:hover {
+    background-color: #0a7a95;
+}
+
+@media (max-width: 768px) {
+    .patient-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   Styles from my-profile.html
+   ============================================ */
+
+/* Info field styles */
+.info-field {
+    background-color: transparent;
+    border: 1px solid #0b8fac;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.info-field span {
+    color: #777;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+.info-item label {
+    display: block;
+    margin-bottom: 0;
+    color: #7bc1b7;
+}
+
+/* Profile information grid layout */
+.profile-info-section .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.profile-info-section h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0;
+}
+
+.info-subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Poppins-Light', sans-serif;
+}
+
+/* Square patient cards */
+.patient-card-square {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.patient-image-square {
+    width: 100%;
+    height: 100%;
+}
+
+.patient-image-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.patient-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    color: white;
+}
+
+/* .patient-info-overlay-content - Style for info placed on overlay if needed */
+
+.patient-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.patient-id, .patient-status {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.patient-status.adopted {
+    color: white;
+    background-color: #dc3545;
+    padding: 0.2em 0.6em;
+    border-radius: .25rem;
+    font-size: 0.8rem;
+}
+
+/* Patient profile card styles */
+.patient-profile-card {
+    width: 320px;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.patient-profile-card .patient-header {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: #f8f7fc;
+    color: #333;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+}
+
+.patient-profile-card .patient-header .patient-id {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #0b8fac;
+    font-size: 1.1rem;
+}
+
+.patient-profile-card .patient-header .patient-status {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.patient-profile-card .patient-status.adopted {
+    color: white;
+    background-color: #dc3545;
+    padding: 0.2em 0.6em;
+    border-radius: .25rem;
+    font-size: 0.8rem;
+}
+
+.patient-profile-card .patient-image-container {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    position: relative;
+}
+
+.patient-profile-card .patient-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.patient-profile-card .patient-info-grid {
+    display: none;
+}
+
+/* Content panel padding */
+.content-panel {
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* Table wrapper margin */
+.patient-table-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .faqs-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .faqs-list {
+        grid-template-columns: 1fr;
+    }
+    .faqs-header p {
+        white-space: normal;
+    }
+}

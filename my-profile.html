@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - VitalSys</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" style="text-decoration: none;">
+                <div class="logo-container">
+                    <img src="img/logo.png" alt="VitalSys Logo" class="logo-img">
+                    <div class="logo-text">VitalSys</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="booking.html">Find Care</a></li>
+                <li id="nav-login-item">
+                    <a href="#" id="login-icon-link" title="Login">
+                        <img src="img/person.png" alt="Login" class="nav-person-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                    </a>
+                </li>
+                <li id="nav-profile-item" style="display: none;">
+                    <a href="my-profile.html" class="active-link" title="My Profile">My Profile</a>
+                </li>
+                <li id="logout-link-item" style="display: none;">
+                    <a href="#" id="logout-link" title="Logout">
+                        <img src="img/logout.png" alt="Logout" class="nav-logout-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <nav class="profile-nav">
+            <ul>
+                <li><a href="#" onclick="switchContentPanel(event, 'my-profile-content')" id="link-my-profile" class="active">My Profile</a></li>
+                <li><a href="#" onclick="switchContentPanel(event, 'appointments-content')" id="link-appointments">Appointments</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-panel" id="my-profile-content" style="display: block;">
+            <h2>My Profile</h2>
+            <p class="section-subtitle">View your account details.</p>
+            
+            <div class="profile-overview">
+                <div class="profile-picture-section" style="display: flex; justify-content: center; align-items: center; padding: 20px; width: 250px; height: 300px; background: #f8f7fc; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <div class="profile-picture-container" style="width: 250px; height: 260px; display: flex; flex-direction: column; align-items: center; position: relative;">
+                        <img src="img/dp.png" alt="Profile Picture" id="profile-image" style="width: 220px; height: 220px; object-fit: cover; border-radius: 8px; cursor: pointer;">
+                        <input type="file" id="profile-image-input" accept="image/*" style="display: none;">
+                        <button class="action-btn action-cancel" onclick="document.getElementById('profile-image-input').click()" style="background-color: #efecec; color: #0b8fac; margin: 0;">ADD PHOTO</button>
+                    </div>
+                </div>
+
+                <div class="profile-info-section" style="height: 300px;">
+                    <h3>Personal Information</h3>
+                    <p class="info-subtitle">Note: You cannot edit your personal information.</p>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <div class="info-field">
+                                <span id="profile-full-name">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Username</label>
+                            <div class="info-field">
+                                <span id="profile-username">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <div class="info-field">
+                                <span id="profile-email">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Birthday</label>
+                            <div class="info-field">
+                                <span id="profile-birthday">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Contact Number</label>
+                            <div class="info-field">
+                                <span id="profile-phone">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender</label>
+                            <div class="info-field">
+                                <span id="profile-gender">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-panel" id="appointments-content" style="display: none;">
+            <h2>Appointments</h2>
+            <p class="section-subtitle">View the details and status of your appointments.</p>
+            
+            <div id="appointments-loading" class="appointment-state-message" style="display: none; padding: 20px; text-align: center; color: #0b8fac;">
+                <i class="fas fa-spinner fa-spin"></i> Fetching your appointments...
+            </div>
+            <div id="appointments-empty" class="appointment-state-message" style="display: none; padding: 20px; text-align: center; color: #4a4a4a; background-color: #f0f0f0; border-radius: 8px; margin-top: 15px;">
+                <i class="fas fa-calendar-check"></i> You have no appointments scheduled. <a href="booking.html" class="text-link" style="color: #0b8fac; font-weight: 600;">Book one now!</a>
+            </div>
+
+            <div class="patient-table-wrapper">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Preferred Date</th>
+                            <th>Preferred Time</th>
+                            <th>Attending Physician</th>
+                            <th>Reason for Visit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <span class="footer-copyright">© 2025 VitalSys. All rights reserved.</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-brand">VitalSys</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="customAlertModal" class="logout-modal" style="z-index: 10000; display: none;">
+        <div class="logout-modal-content" style="max-width: 400px;">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2 id="customAlertTitle">Notice</h2>
+            <p id="customAlertMessage">Default message.</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="document.getElementById('customAlertModal').style.display='none';">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customConfirmModal" class="logout-modal" style="z-index: 10001; display: none;">
+        <div class="logout-modal-content" style="max-width: 400px;">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2 id="customConfirmTitle">Confirm Action</h2>
+            <p id="customConfirmMessage">Are you sure?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" id="customConfirmCancelBtn">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" id="customConfirmConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="login-popup.js"></script>
+    <script src="my-profile.js"></script>
+</body>
+</html>

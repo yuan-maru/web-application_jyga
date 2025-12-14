@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records - VitalSys Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div style="width: 100%; padding-left: 1.5rem;">
+                <a href="#" id="admin-logout-link" class="admin-sidebar-link" style="margin-bottom: 1rem; display: inline-block;"><img src="img/logout.png" alt="Home" style="width: 30px; height: 30px;"></a>
+            </div>
+            <div class="admin-logo">
+                <img src="img/logo.png" alt="VitalSys Logo" style="width: 60px; margin-bottom: 0.5rem;">
+                <div class="admin-logo-text">VitalSys</div>
+                <div class="admin-logo-subtitle">ADMIN</div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin.html" data-content="dashboard">Dashboard</a>
+                <a href="patients-record.html" data-content="patient-profiles">Patient Records</a>
+                <a href="doctors.html" data-content="manage-users">Doctors Management</a>
+                <a href="staffs.html" data-content="patient-requests">Staff Management</a>
+                <a href="appointment-schedules.html" data-content="appointment-schedules">Appointment Schedules</a>
+            </nav>
+        </aside>
+        <div class="admin-content-panel" id="admin-content-panel">
+            <div class="admin-section-header">
+                <div>
+                    <h2>Patient Records</h2>
+                    <p>View, add, update, and manage patient records.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="add-user-btn" onclick="openPatientModal('new')">
+                        <img src="img/new-patient.png" alt="Patient Icon">
+                        Add New Patient
+                    </button>
+                </div>
+            </div>
+            <div id="patient-profiles" class="admin-section">
+                <div class="patient-table-wrapper">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Full Name</th>
+                                <th>Date of Birth</th>
+                                <th>Gender</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patients-table-body">
+                            <tr>
+                                <td>PT001</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>June 16, 2000</td>
+                                <td>Male</td>
+                                <td>
+                                    <button class="action-btn action-view" title="View Full Details" aria-label="View Full Details" onclick="openPatientModal('PT001')"><img src="img/view.png" alt="View Full Details"></button>
+                                    <button class="action-btn action-delete" title="Delete" aria-label="Delete" onclick="deletePatient('PT001', this)"><img src="img/delete.png" alt="Delete"></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="undo-delete-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">
+            <button id="undo-delete-btn" class="undo-delete-btn" style="display: none;">Undo Delete</button>
+        </div>
+    </div>
+
+    <!-- Patient Details Modal -->
+    <div id="patientModal" class="patient-modal">
+        <div class="patient-modal-content">
+            <div class="patient-modal-header">
+                <h2>
+                    <img src="img/patient.png" alt="Patient Icon">
+                    <span>Add New Patient</span>
+                </h2>
+                <button class="patient-modal-close" onclick="closePatientModal()">&times;</button>
+            </div>
+            <form id="patientDetailsForm">
+                <div class="patient-form-section">
+                    <h3>PERSONAL INFORMATION</h3>
+                    <div class="patient-form-row">
+                        <div class="patient-form-group">
+                            <label for="patient-first-name">First Name</label>
+                            <input type="text" id="patient-first-name" name="first-name" placeholder="Juan" required>
+                        </div>
+                        <div class="patient-form-group">
+                            <label for="patient-last-name">Last Name</label>
+                            <input type="text" id="patient-last-name" name="last-name" placeholder="Dela Cruz" required>
+                        </div>
+                    </div>
+                    <div class="patient-form-row">
+                        <div class="patient-form-group">
+                            <label for="patient-date-of-birth">Date of Birth</label>
+                            <input type="date" id="patient-date-of-birth" name="date-of-birth" required>
+                        </div>
+                        <div class="patient-form-group">
+                            <label for="patient-age">Age</label>
+                            <input type="number" id="patient-age" name="age" readonly>
+                        </div>
+                    </div>
+                    <div class="patient-form-row">
+                        <div class="patient-form-group">
+                            <label for="patient-gender">Gender</label>
+                            <select id="patient-gender" name="gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="patient-form-group">
+                            <label for="patient-contact-number">Contact Number</label>
+                            <input type="tel" id="patient-contact-number" name="contact-number" placeholder="+63 " inputmode="numeric" pattern="[0-9+\s-()]*" oninput="this.value = this.value.replace(/[^0-9+\s-()]/g, '')" required>
+                        </div>
+                    </div>
+                    <div class="patient-form-group">
+                        <label for="patient-address">Address</label>
+                        <textarea id="patient-address" name="address" rows="3" placeholder="Enter complete address" required></textarea>
+                    </div>
+                </div>
+                <div class="patient-form-section">
+                    <h3>MEDICAL HISTORY</h3>
+                    <div class="patient-form-group">
+                        <label for="patient-medical-history">Medical History</label>
+                        <textarea id="patient-medical-history" name="medical-history" rows="4" placeholder="Enter medical history..."></textarea>
+                    </div>
+                    <div class="patient-form-group">
+                        <label for="patient-allergies">Allergies</label>
+                        <textarea id="patient-allergies" name="allergies" rows="3" placeholder="Enter allergies..."></textarea>
+                    </div>
+                    <div class="patient-form-group">
+                        <label for="patient-current-medications">Current Medications</label>
+                        <textarea id="patient-current-medications" name="current-medications" rows="3" placeholder="Enter current medications..."></textarea>
+                    </div>
+                    <div class="patient-form-group">
+                        <label for="patient-diagnosis">Diagnosis</label>
+                        <textarea id="patient-diagnosis" name="diagnosis" rows="4" placeholder="Enter diagnosis..."></textarea>
+                    </div>
+                </div>
+                <div class="patient-modal-actions">
+                    <button type="button" class="patient-modal-btn patient-modal-btn-cancel" onclick="closePatientModal()">Cancel</button>
+                    <button type="submit" class="patient-modal-btn patient-modal-btn-save">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="patients-record.js"></script>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

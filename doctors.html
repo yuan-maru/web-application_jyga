@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Management - VitalSys Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div style="width: 100%; padding-left: 1.5rem;">
+                <a href="#" id="admin-logout-link" class="admin-sidebar-link" style="margin-bottom: 1rem; display: inline-block;"><img src="img/logout.png" alt="Logout" style="width: 30px; height: 30px;"></a>
+            </div>
+            <div class="admin-logo">
+                <img src="img/logo.png" alt="VitalSys Logo" style="width: 60px; margin-bottom: 0.5rem;">
+                <div class="admin-logo-text">VitalSys</div>
+                <div class="admin-logo-subtitle">ADMIN</div>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin.html" data-content="dashboard">Dashboard</a>
+                <a href="patients-record.html" data-content="patient-profiles">Patient Records</a>
+                <a href="#" class="active" data-content="manage-users">Doctors Management</a>
+                <a href="staffs.html" data-content="patient-requests">Staff Management</a>
+                <a href="appointment-schedules.html" data-content="appointment-schedules">Appointment Schedules</a>
+            </nav>
+        </aside>
+        <div class="admin-content-panel" id="admin-content-panel">
+            <div class="admin-section-header">
+                <div>
+                    <h2>Doctors Management</h2>
+                    <p>View and manage doctor information.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="add-user-btn" id="add-user-btn">
+                        <img src="img/doctor-staff.png" alt="Doctor Icon">
+                        Add New Doctor
+                    </button>
+                </div>
+            </div>
+            <div id="manage-users" class="admin-section">
+                <div class="patient-table-wrapper">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor ID</th>
+                                <th>Full Name</th>
+                                <th>Specialization</th>
+                                <th>License Number</th>
+                                <th>Phone Number</th>
+                                <th>Schedule</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <tr><td colspan="7" style="text-align:center; padding: 2rem;">Loading data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="undo-delete-container"></div>
+        
+        <div style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">
+            <button id="undo-changes-btn" class="undo-delete-btn" style="display: none;">Cancel Edit</button>
+        </div>
+    </div>
+    
+    <div id="logoutModal" class="logout-modal" style="display:none;">
+        <div class="logout-modal-content">
+            <img src="img/notice.png" alt="Notice" class="logout-modal-icon">
+            <h2>LOG OUT</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" class="logout-modal-btn logout-modal-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="logout-modal-btn logout-modal-confirm" onclick="confirmLogout()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="doctors.js"></script>
+</body>
+</html>
