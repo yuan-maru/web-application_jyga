@@ -350,14 +350,13 @@ function renderAppointments(appointments, tbody) {
 
         // 2. Populate the table row with formatted data
         row.innerHTML = `
-            <td>${formatDate(appt.preferredAppointmentDate)}</td>
-            <td>${appt.preferredAppointmentTime}</td>
-            <td>${appt.attendingPhysician}</td>
-            <td>${appt.reasonForVisit}</td>
-            <td>
-                <span class="appointment-status ${statusClass}">${statusText}</span>
-            </td>
+        <td>${formatDate(appt.preferredAppointmentDate)}</td>
+        <td>${appt.preferredAppointmentTime}</td>
+        <td>${appt.attendingPhysician}</td>
+        <td>${appt.reasonForVisit}</td>
+        <td><span class="appointment-status ${statusClass}">${statusText}</span></td>
         `;
+
 
         tbody.appendChild(row);
     });
@@ -404,9 +403,17 @@ async function fetchAppointments() {
     loadingDiv.style.display = 'block';
     loadingDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching your appointments...';
 
+    console.log("TOKEN:", token);
+
     try {
         // 2. Fetch data using the new, secure, and efficient API route
-        const response = await fetch(`http://localhost:3000/api/user/appointments/${userId}`);
+        const token = localStorage.getItem("token");
+
+const response = await fetch(`http://localhost:3000/api/user/appointments/${userId}`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  }
+});
 
         if (response.status === 404) {
              // Treat 404 as "no appointments found" specific to this user

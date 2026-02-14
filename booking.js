@@ -3,6 +3,15 @@
 const DOCTOR_API_BASE = 'http://localhost:3000/api/doctors';
 const APPOINTMENT_API_ENDPOINT = 'http://localhost:3000/api/appointments/book';
 const BOOKING_FORM = document.querySelector('.booking-form');
+const CSRF_TOKEN_ENDPOINT = "http://localhost:3000/api/csrf-token";
+
+async function getCsrfToken() {
+  const res = await fetch(CSRF_TOKEN_ENDPOINT, {
+    credentials: "include",
+  });
+  const data = await res.json();
+  return data.csrfToken;
+}
 
 let availableDoctors = []; // Global storage for doctor list
 
@@ -58,7 +67,7 @@ function calculateAgeFromDate(dateOfBirthString) {
  */
 async function fetchDoctors() {
     try {
-        const response = await fetch(DOCTOR_API_BASE);
+        const response = await fetch(DOCTOR_API_BASE, { credentials: "include" });
         
         if (!response.ok) {
             throw new Error(`Failed to load doctors: ${response.statusText}`);
@@ -118,90 +127,93 @@ function closeSuccessModal() {
  * Sends the booking data to the Node.js server and handles success/failure.
  */
 async function confirmBooking() {
-    
-    // Check form validity before proceeding
-    if (!BOOKING_FORM.checkValidity()) {
-        alert("Please fill out all required fields.");
-        closeBookingModal();
-        return;
-    }
-    
-    const formData = new FormData(BOOKING_FORM); 
-    const dataObject = formDataToObject(formData); 
-    
-    // --- Final Data Mapping to Server Schema fields ---
-    const patientDOBString = dataObject['date-of-birth'];
-    const preferredDateString = dataObject['preferred-date'];
+  // Check form validity before proceeding
+  if (!BOOKING_FORM.checkValidity()) {
+    alert("Please fill out all required fields.");
+    closeBookingModal();
+    return;
+  }
 
-    const dataToSend = {
-        // Keys match your Mongoose Appointment Schema (patientName, patientDOB, etc.)
-        patientName: `${dataObject['first-name'].trim()} ${dataObject['last-name'].trim()}`,
-        
-        // Use ISO string conversion for Mongoose Date type
-        patientDOB: patientDOBString ? new Date(patientDOBString).toISOString() : undefined, 
-        
-        patientGender: dataObject.gender,
-        patientPhone: dataObject['contact-number'], 
-        
-        // Use ISO string conversion for Mongoose Date type
-        preferredAppointmentDate: preferredDateString ? new Date(preferredDateString).toISOString() : undefined,
-        preferredAppointmentTime: dataObject['preferred-time'],
-        
-        attendingPhysician: dataObject['attending-physician'],
-        reasonForVisit: dataObject['reason-for-visit'],
-        
-        additionalNotes: dataObject['additional-request'] || '',
-        status: 'Upcoming' 
-    };
-    
-    // Check for future date of birth using the mapped DOB field
-    const age = calculateAgeFromDate(dataToSend.patientDOB);
-    if (age < 0) {
-        alert('Date of Birth cannot be in the future.');
-        closeBookingModal();
-        return;
-    }
-    
-    // Debugging log 
-    console.log("Data to be sent to server (FINAL):", dataToSend);
-    
-    // Show loading state
-    const loadingDiv = document.getElementById('bookingLoading');
-    const buttonsDiv = document.getElementById('bookingModalButtons');
-    loadingDiv.style.display = 'flex';
-    buttonsDiv.style.display = 'none';
+  const formData = new FormData(BOOKING_FORM);
+  const dataObject = formDataToObject(formData);
 
+  // --- Final Data Mapping to Server Schema fields ---
+  const patientDOBString = dataObject["date-of-birth"];
+  const preferredDateString = dataObject["preferred-date"];
+
+  const dataToSend = {
+    patientName: `${dataObject["first-name"].trim()} ${dataObject["last-name"].trim()}`,
+    patientDOB: patientDOBString ? new Date(patientDOBString).toISOString() : undefined,
+    patientGender: dataObject.gender,
+    patientPhone: dataObject["contact-number"],
+
+    preferredAppointmentDate: preferredDateString ? new Date(preferredDateString).toISOString() : undefined,
+    preferredAppointmentTime: dataObject["preferred-time"],
+
+    attendingPhysician: dataObject["attending-physician"],
+    reasonForVisit: dataObject["reason-for-visit"],
+    additionalNotes: dataObject["additional-request"] || "",
+    status: "Upcoming",
+  };
+
+  // ✅ Link booking to logged-in user (so it appears in My Profile > Appointments)
+  const userDataString = localStorage.getItem("currentUser");
+  if (userDataString) {
     try {
-        const response = await fetch(APPOINTMENT_API_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json' 
-            },
-            body: JSON.stringify(dataToSend), 
-        });
-
-        if (!response.ok) {
-            // Read the server's error message for better feedback
-            const errorDetails = await response.json().catch(() => ({}));
-            
-            // Log specific Mongoose validation errors if available
-            console.error("Server Error Details:", errorDetails); 
-            
-            throw new Error(errorDetails.message || `Server Error: ${response.status}. Check server console.`);
-        }
-        
-        // Success flow
-        closeBookingModal();
-        BOOKING_FORM.reset(); 
-        document.getElementById('bookingSuccessModal').classList.add('active');
-
-    } catch (error) {
-        // Error flow
-        loadingDiv.style.display = 'none';
-        buttonsDiv.style.display = 'flex';
-        alert(`Booking failed. Detailed Error: ${error.message}. Please check the browser console for details.`); 
+      const user = JSON.parse(userDataString);
+      if (user && user._id) {
+        dataToSend.patientId = user._id;
+      }
+    } catch (e) {
+      console.warn("Could not parse currentUser from localStorage");
     }
+  }
+
+  // Check for future date of birth using the mapped DOB field
+  const age = calculateAgeFromDate(dataToSend.patientDOB);
+  if (age < 0) {
+    alert("Date of Birth cannot be in the future.");
+    closeBookingModal();
+    return;
+  }
+
+  console.log("Data to be sent to server (FINAL):", dataToSend);
+
+  // Show loading state
+  const loadingDiv = document.getElementById("bookingLoading");
+  const buttonsDiv = document.getElementById("bookingModalButtons");
+  loadingDiv.style.display = "flex";
+  buttonsDiv.style.display = "none";
+
+  try {
+    const csrfToken = await getCsrfToken();
+
+    const response = await fetch(APPOINTMENT_API_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+      credentials: "include",
+      body: JSON.stringify(dataToSend),
+    });
+
+    if (!response.ok) {
+      const errorDetails = await response.json().catch(() => ({}));
+      console.error("Server Error Details:", errorDetails);
+      throw new Error(errorDetails.message || `Server Error: ${response.status}. Check server console.`);
+    }
+
+    closeBookingModal();
+    BOOKING_FORM.reset();
+    document.getElementById("bookingSuccessModal").classList.add("active");
+  } catch (error) {
+    loadingDiv.style.display = "none";
+    buttonsDiv.style.display = "flex";
+    alert(`Booking failed. Detailed Error: ${error.message}. Please check the browser console for details.`);
+  }
 }
+
 
 
 // =========================================================

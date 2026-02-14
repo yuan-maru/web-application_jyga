@@ -91,3 +91,24 @@
     text-decoration: underline;
     cursor: pointer;
 }
+
+/* Default navbar visibility */
+#nav-login-item {
+  display: list-item;
+}
+
+#nav-profile-item {
+  display: none;
+}
+
+#logout-link-item {
+  display: none;
+}
+
+/* Icon sizing */
+.nav-person-icon,
+.nav-logout-icon {
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}

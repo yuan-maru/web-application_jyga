@@ -19,17 +19,17 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="booking.html">Find Care</a></li>
-                <li id="nav-login-item" style="display: list-item;">
+                <li id="nav-login-item">
                     <a href="#" id="login-icon-link" title="Login">
-                        <img src="img/person.png" alt="Login" class="nav-person-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                        <img src="img/person.png" alt="Login" class="nav-person-icon">
                     </a>
                 </li>
-                <li id="nav-profile-item" style="display: none;">
+                <li id="nav-profile-item">
                     <a href="my-profile.html" title="My Profile">My Profile</a>
                 </li>
-                <li id="logout-link-item" style="display: none;">
+                <li id="logout-link-item">
                     <a href="#" id="logout-link" title="Logout">
-                        <img src="img/logout.png" alt="Logout" class="nav-logout-icon" style="vertical-align: middle; width: 24px; height: 24px;">
+                        <img src="img/logout.png" alt="Logout" class="nav-logout-icon">
                     </a>
                 </li>
             </ul>
@@ -154,11 +154,12 @@
             <h2>Login</h2>
             <p>Welcome back! Log in to continue.</p>
             
-            <form id="vitalsys-login-form">
+            <form id="vitalsys-login-form" method="POST">
                 <input type="text" id="vitalsys-username" placeholder="Username or Email" required>
                 <input type="password" id="vitalsys-password" placeholder="Password" required>
                 <button type="submit">Log In</button>
             </form>
+
             
             <div class="login-register-link">
                 Don't have an account? <a href="register.html">Create an Account.</a>
@@ -168,8 +169,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="login-popup.js"></script>
     <script src="index.js"></script>
-</body>
-</html>
-    <script src="index.js"></script>
-</body>
-</html>
+
+    <script>
+    document.getElementById("vitalsys-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const data = {
+            username: document.getElementById("vitalsys-username").value,
+            password: document.getElementById("vitalsys-password").value
+        };
+
+        try {
+            // 1️⃣ Get CSRF token from backend
+            const csrfResponse = await fetch("http://localhost:5000/api/csrf-token", {
+                credentials: "include"
+            });
+
+            const { csrfToken } = await csrfResponse.json();
+
+            // 2️⃣ Send login request
+            const response = await fetch("http://localhost:5000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                credentials: "include",
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            console.log(result);
+
+        } catch (error) {
+            console.error("Login failed:", error);
+        }
+    });
+    </script>
+
+    </body>
+    </html>

@@ -4327,3 +4327,16 @@ body {
         white-space: normal;
     }
 }
+
+/* Navbar visibility defaults */
+#nav-login-item { display: list-item; }
+#nav-profile-item { display: none; }
+#logout-link-item { display: none; }
+
+/* Icon sizing */
+.nav-person-icon,
+.nav-logout-icon {
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}
